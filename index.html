@@ -8,7 +8,7 @@ header{background:#03192c;color:white;height:82px;font-size:14px}h1{font-size:cl
 <main><div class="row hero"><h1>Gogstads månedsportefølje</h1><nav aria-label="Velg måned"><button id="prev" aria-label="Forrige måned">‹</button><select id="month" aria-label="Måned"></select><button id="next" aria-label="Neste måned">›</button></nav></div>
 <p class="note" id="status" role="status" hidden></p>
 <article><div class="row summary"><div><small id="valueLabel"></small><div id="value"></div></div><button id="period"></button></div><div class="metrics" id="metrics" aria-live="polite"></div><div id="chart" tabindex="0" aria-label="Avkastning per børsdag. Bruk piltastene for å se tallene."></div><div class="legend"><span>Gogstads månedsportefølje</span><span>Oslo Børs</span><small id="dates"></small></div></article>
-<div class="lower"><section><h2>Månedens fem aksjer</h2><table><thead><tr><th>Selskap</th><th>Startvekt</th><th>Avkastning</th></tr></thead><tbody id="stocks"></tbody></table></section><section><h2>Endringer ved månedsskiftet</h2><div id="changes"></div><p class="note" id="since"></p></section></div>
+<div class="lower"><section><h2 id="stocksHeading">Månedens fem aksjer</h2><table><thead><tr><th>Selskap</th><th>Startvekt</th><th>Avkastning</th></tr></thead><tbody id="stocks"></tbody></table></section><section><h2>Endringer ved månedsskiftet</h2><div id="changes"></div><p class="note" id="since"></p></section></div>
 <h2>Måned for måned</h2><div id="history"></div>
 <details><summary>Slik er porteføljen beregnet</summary><p>Startverdien er 100 ved sluttkurs 2. januar 2026. Fem aksjer vektes likt med 20 % hver ved månedlig rebalansering. Hele den opparbeidede verdien, inklusive utbytte, reinvesteres. Avkastningen er før kostnader og skatt. Sammenligningen med Oslo Børs er prosentvis utvikling over samme periode.</p><p>Modellens vekting: Lang og kort trend 40 %, MACD 30 %, RSI 15 %, SQ 10 % og TQ 5 %. Utvalget baseres på tilgjengelige kursdata før kjøpsdatoen.</p><p>Desember må sluttføres før nye godkjente måneder kan kobles til den sammenhengende avkastningsserien. Godkjente utvalg hentes fra Blaasen Alpha når de kan tilknyttes uten manglende børsdager.</p></details>
 </main><footer>Kun for å følge utviklingen. Ingen investeringsanbefaling.<span>Gogstad · Oslo Børs</span></footer>
@@ -37,6 +37,7 @@ show()
 }
 function show(){
 let i=sel.selectedIndex,{rows,tickers}=data[i],old=data[i-1]?.tickers||[],base=rows[0],last=rows.at(-1)
+ $('stocksHeading').textContent='Månedens fem aksjer: '+sel.options[i].text.toLocaleLowerCase('nb-NO')
 $('prev').disabled=i===0;$('next').disabled=i===data.length-1
 let returns=rows.map(r=>r.slice(1).map((v,j)=>100*(v/base[j+1]-1))),a=returns.map(r=>r.slice(1).reduce((s,x)=>s+x,0)/tickers.length),b=returns.map(r=>r[0]),p=a.at(-1),q=b.at(-1)
 
