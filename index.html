@@ -45,7 +45,7 @@ $('stocks').innerHTML=tickers.map((t,j)=>{let v=returns.at(-1)[j+1];return '<tr>
 $('changes').innerHTML=[[i?'Kjøpt':'Start',tickers.filter(t=>!old.includes(t)),'up'],['Solgt',old.filter(t=>!tickers.includes(t)),'down'],['Beholdt',tickers.filter(t=>old.includes(t)),'']].filter(r=>r[1].length).map(([label,list,c])=>'<div class="change"><b class="'+c+'">'+label+'</b>'+list.map(t=>nm(t)).join(', ')+'</div>').join('')
 $('since').textContent=data[i].kind==='simulation'?'':(i && tickers.every(t=>old.includes(t))?'Alle fem er beholdt. ':'')+(data[i].kind==='reconstructed'?'Rekonstruert fra ':'')+data[i].source
 $('since').hidden=!$('since').textContent
-$('history').innerHTML='<table><thead><tr><th>Måned</th><th>Portefølje</th><th>Oslo Børs</th><th>Verdi</th><th>Utvalg</th></tr></thead><tbody>'+stats.map((s,n)=>'<tr aria-current="'+(n===i)+'"><td><button data-i="'+n+'">'+sel.options[n].text+'</button></td><td class="'+color(s.ret)+'">'+fmt(s.ret)+' %</td><td>'+fmt(s.idx)+' %</td><td>'+s.wealth.toFixed(2).replace('.',',')+'</td><td>'+esc(s.source)+'</td></tr>').join('')+'</tbody></table>'
+$('history').innerHTML='<table><thead><tr><th>Måned</th><th>Portefølje</th><th>Oslo Børs</th><th>Verdi</th></tr></thead><tbody>'+stats.map((s,n)=>'<tr aria-current="'+(n===i)+'"><td><button data-i="'+n+'">'+sel.options[n].text+'</button></td><td class="'+color(s.ret)+'">'+fmt(s.ret)+' %</td><td>'+fmt(s.idx)+' %</td><td>'+s.wealth.toFixed(2).replace('.',',')+'</td></tr>').join('')+'</tbody></table>'
 $('history').onclick=e=>{if(e.target.dataset.i!=null){sel.selectedIndex=Number(e.target.dataset.i);show();sel.scrollIntoView({block:'center'})}}
 if(cumulative){
  rows=series.slice(0,stats[i].end)
