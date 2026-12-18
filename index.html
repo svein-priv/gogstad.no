@@ -10,10 +10,10 @@ header{background:#03192c;color:white;height:82px;font-size:14px}h1{font-size:cl
 <article><div class="row summary"><div><small id="valueLabel"></small><div id="value"></div></div><button id="period"></button></div><div class="metrics" id="metrics" aria-live="polite"></div><div id="chart" tabindex="0" aria-label="Avkastning per børsdag. Bruk piltastene for å se tallene."></div><div class="legend"><span>Gogstads månedsportefølje</span><span>Oslo Børs</span><small id="dates"></small></div></article>
 <div class="lower"><section><h2 id="stocksHeading">Månedens fem aksjer</h2><table><thead><tr><th>Selskap</th><th>Startvekt</th><th>Avkastning</th></tr></thead><tbody id="stocks"></tbody></table></section><section><h2>Endringer ved månedsskiftet</h2><div id="changes"></div><p class="note" id="since"></p></section></div>
 <h2>Måned for måned</h2><div id="history"></div>
-<details><summary>Slik er porteføljen beregnet</summary><p>Startverdien er 100 ved sluttkurs 2. januar 2026. Fem aksjer vektes likt med 20 % hver ved månedlig rebalansering. Hele den opparbeidede verdien, inklusive utbytte, reinvesteres. Avkastningen er før kostnader og skatt. Sammenligningen med Oslo Børs er prosentvis utvikling over samme periode.</p><p>Modellens vekting: Lang og kort trend 40 %, MACD 30 %, RSI 15 %, SQ 10 % og TQ 5 %. Utvalget baseres på tilgjengelige kursdata før kjøpsdatoen.</p><p>Desember må sluttføres før nye godkjente måneder kan kobles til den sammenhengende avkastningsserien. Godkjente utvalg hentes fra Blaasen Alpha når de kan tilknyttes uten manglende børsdager.</p></details>
+<details><summary>Slik er porteføljen beregnet</summary><p>Startverdien er 100 ved sluttkurs 2. januar 2026. Fem aksjer vektes likt med 20 % hver ved månedlig rebalansering. Hele den opparbeidede verdien, inklusive utbytte, reinvesteres. Avkastningen er før kostnader og skatt. Sammenligningen med Oslo Børs er prosentvis utvikling over samme periode.</p><p>Modellens vekting: Lang og kort trend 40 %, MACD 30 %, RSI 15 %, SQ 10 % og TQ 5 %. Utvalget baseres på tilgjengelige kursdata før kjøpsdatoen.</p><p>Avkastningen oppdateres fra Blaasen Alpha når sluttkursene er tilgjengelige. Godkjente utvalg kobles til avkastningsserien uten manglende børsdager.</p></details>
 </main><footer>Kun for å følge utviklingen. Ingen investeringsanbefaling.<span>Svein Alexander Gogstad</span></footer>
 <script>
-const API='https://c--56bc9b4a-8a23-43fa-8edb-5598555706cb-prod.lovable.cloud/functions/v1/gogstad-public',names={"AKRBP":"Aker BP","ATEA":"Atea","BAKKA":"P/F Bakkafrost","BWLPG":"BW LPG","DNB":"DNB Bank","DOFG":"DOF Group","ELK":"Elkem","EPR":"Europris","EQNR":"Equinor","FRO":"Frontline","GJF":"Gjensidige Forsikring","HAUTO":"Höegh Autoliners","HEX":"Hexagon Composites","KIT":"Kitron","LSG":"Lerøy Seafood Group","MING":"SpareBank 1 SMN","MPCC":"MPC Container Ships","NHY":"Norsk Hydro","NOD":"Nordic Semiconductor","NONG":"SpareBank 1 Nord-Norge","PROT":"Protector Forsikring","SALM":"SalMar","SMOP":"Smartoptics Group","SPOL":"SpareBank 1 Østlandet","STB":"Storebrand","SUBC":"Subsea 7","TGS":"TGS","VAR":"Vår Energi","VEI":"Veidekke","WAWI":"Wallenius Wilhelmsen","YAR":"Yara International"},$=id=>document.getElementById(id),fmt=(v,n=2)=>(v>0?'+':'')+v.toFixed(n).replace('.',',').replace('-','−'),color=v=>v<0?'down':'up',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=t=>esc(names[t]||t),date=(d,y=false)=>new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:y?'numeric':undefined})
+const API='https://c--56bc9b4a-8a23-43fa-8edb-5598555706cb-prod.lovable.cloud/functions/v1/gogstad-public?model=qualitative',names={"AKRBP":"Aker BP","ATEA":"Atea","BAKKA":"P/F Bakkafrost","BWLPG":"BW LPG","DNB":"DNB Bank","DOFG":"DOF Group","ELK":"Elkem","EPR":"Europris","EQNR":"Equinor","FRO":"Frontline","GJF":"Gjensidige Forsikring","HAUTO":"Höegh Autoliners","HEX":"Hexagon Composites","KIT":"Kitron","LSG":"Lerøy Seafood Group","MING":"SpareBank 1 SMN","MPCC":"MPC Container Ships","NHY":"Norsk Hydro","NOD":"Nordic Semiconductor","NONG":"SpareBank 1 Nord-Norge","PROT":"Protector Forsikring","SALM":"SalMar","SMOP":"Smartoptics Group","SPOL":"SpareBank 1 Østlandet","STB":"Storebrand","SUBC":"Subsea 7","TGS":"TGS","VAR":"Vår Energi","VEI":"Veidekke","WAWI":"Wallenius Wilhelmsen","YAR":"Yara International"},$=id=>document.getElementById(id),fmt=(v,n=2)=>(v>0?'+':'')+v.toFixed(n).replace('.',',').replace('-','−'),color=v=>v<0?'down':'up',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=t=>esc(names[t]||t),date=(d,y=false)=>new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:y?'numeric':undefined})
 let sel=$('month'),chart=$('chart')
 let cumulative=true,wealth,series,stats,data
 // Midlertidig backtest: 2026 er rekonstruert, kun prosentvis normaliserte data.
@@ -74,27 +74,34 @@ $('prev').onclick=()=>{sel.selectedIndex--;show()};$('next').onclick=()=>{sel.se
 const note=t=>{$('status').textContent=t;$('status').hidden=!t}
 const usable=p=>p&&Array.isArray(p.months)&&p.months.length&&p.months.every(m=>Array.isArray(m.tickers)&&m.tickers.length===5&&Array.isArray(m.rows)&&m.rows.length&&m.rows.every(r=>r.length===7))
 load(embedded)
-// Keep the temporary 2026 reconstruction. Ignore older, different reconstructed months from the API.
-// A live approval can be appended only when the start date joins the last complete simulated session.
+// Preserve published 2026 rows, extend the last month, then append approved months.
 function mergeApproved(p){
- const history=embedded.slice();let last=history.at(-1);
- for(const m of p.months.filter(m=>m.month>last.month).sort((a,b)=>a.month.localeCompare(b.month))){
-  if(m.kind!=='approved')break;
-  const expected=new Date(last.month+'-01T12:00:00Z');expected.setUTCMonth(expected.getUTCMonth()+1);
-  if(m.month!==expected.toISOString().slice(0,7)||m.rows[0][0]!==last.rows.at(-1)[0])return {history,gap:true};
-  const base=m.rows[0],anchor=last.rows.at(-1)[1];
-  if(!m.rows.every(r=>r.slice(1).every(v=>Number.isFinite(v)&&v>0)))return {history,gap:true};
-  const normalized={...m,rows:m.rows.map(r=>[r[0],anchor*r[1]/base[1],...r.slice(2).map((v,k)=>100*v/base[k+2])])};
-  history.push(normalized);last=normalized;
+ const history=embedded.slice();let last=history.at(-1),updated=false;
+ const valid=m=>m.rows.every(r=>r.slice(1).every(v=>Number.isFinite(v)&&v>0));
+ const dec=p.historyMode==='qualitative-2026'?p.months.find(m=>m.month===last.month&&m.kind==='simulation'):null;
+ if(dec&&dec.tickers.join('|')===last.tickers.join('|')&&dec.rows[0][0]===last.rows[0][0]&&valid(dec)){
+  const cutoff=last.rows.at(-1),base=dec.rows.find(r=>r[0]===cutoff[0]);
+  if(base){
+   const extra=dec.rows.filter(r=>r[0]>cutoff[0]).map(r=>[r[0],...r.slice(1).map((v,k)=>cutoff[k+1]*v/base[k+1])]);
+   if(extra.length){last={...last,rows:[...last.rows,...extra]};history[history.length-1]=last;updated=true;}
+  }
  }
- return {history,gap:false};
+ for(const m of p.months.filter(m=>m.month>last.month).sort((a,b)=>a.month.localeCompare(b.month))){
+  if(m.kind!=='approved'||p.historyMode!=='qualitative-2026')break;
+  const expected=new Date(last.month+'-01T12:00:00Z');expected.setUTCMonth(expected.getUTCMonth()+1);
+  if(m.month!==expected.toISOString().slice(0,7)||m.rows[0][0]!==last.rows.at(-1)[0]||!valid(m))return {history,updated,gap:true};
+  const base=m.rows[0],anchor=last.rows.at(-1)[1];
+  const normalized={...m,rows:m.rows.map(r=>[r[0],anchor*r[1]/base[1],...r.slice(2).map((v,k)=>100*v/base[k+2])])};
+  history.push(normalized);last=normalized;updated=true;
+ }
+ return {history,updated,gap:false};
 }
 note('');
 fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(p=>{
  if(!usable(p))throw 0;
  for(const k in p.names||{})if(!names[k])names[k]=p.names[k];
  const result=mergeApproved(p);
- if(result.history.length>embedded.length){load(result.history);note(result.gap?'Neste godkjente måned kan ikke kobles til før historikken er komplett.':p.message||'');}
- else note(result.gap?'Neste godkjente måned kan ikke kobles til før historikken er komplett.':'');
+ if(result.updated)load(result.history);
+ note(result.gap?'Neste godkjente måned kan ikke kobles til før historikken er komplett.':p.historyMode==='qualitative-2026'?p.message||'':'');
 }).catch(()=>note('Kunne ikke hente status fra Blaasen Alpha. Viser lagret historikk.'));
 </script></html>
