@@ -6,9 +6,6 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 main,.header-inner,footer{width:min(100% - 80px,1200px);margin-inline:auto}
 header{background:var(--navy);color:white;border-bottom:3px solid #16866c}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:88px}
-.header-inner img{width:72px;height:72px;object-fit:contain;display:block;flex:none}
-#asof{font-size:13px;letter-spacing:.015em;color:#d8e5e6;white-space:normal;text-align:right}
 .row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hero{margin:36px 0 26px;align-items:center;gap:20px}
 h1,h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
@@ -78,26 +75,117 @@ details p{font-size:14px;color:#425764;margin:15px 0 0}
 footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:24px 0 36px;font-size:12px;color:#536873}
 footer span{font-weight:600;color:var(--ink)}
 @media(max-width:900px){main,.header-inner,footer{width:calc(100% - 48px)}.lower{gap:16px}.lower section,.history-card{padding:22px 20px}.metrics>div{padding:14px 16px}article{padding:24px}}
-@media(max-width:720px){main,.header-inner,footer{width:calc(100% - 32px)}.header-inner{min-height:69px}.header-inner img{width:60px;height:60px}#asof{font-size:12px}.hero{margin:26px 0 19px;gap:15px}.hero h1{width:100%;font-size:clamp(30px,7.8vw,42px)}nav{margin:0}article{padding:18px 15px}.summary{padding-bottom:17px;margin-bottom:16px}#value{font-size:29px}.metrics{gap:8px;margin-bottom:22px}.metrics>div{padding:11px 10px;border-radius:10px}.metrics small{font-size:11px}.metrics strong{font-size:clamp(17px,4.35vw,30px)}#chart{height:250px}.legend{gap:12px;margin-top:12px}.legend small{width:100%;margin-left:0}.lower{grid-template-columns:1fr;gap:16px;margin:16px 0}.lower section,.history-card{padding:21px 18px}h2{margin-bottom:18px}td small{display:none}details{padding:17px 18px}footer{padding:20px 0 27px}}
+@media(max-width:720px){main,.header-inner,footer{width:calc(100% - 32px)}.hero{margin:26px 0 19px;gap:15px}.hero h1{width:100%;font-size:clamp(30px,7.8vw,42px)}nav{margin:0}article{padding:18px 15px}.summary{padding-bottom:17px;margin-bottom:16px}#value{font-size:29px}.metrics{gap:8px;margin-bottom:22px}.metrics>div{padding:11px 10px;border-radius:10px}.metrics small{font-size:11px}.metrics strong{font-size:clamp(17px,4.35vw,30px)}#chart{height:250px}.legend{gap:12px;margin-top:12px}.legend small{width:100%;margin-left:0}.lower{grid-template-columns:1fr;gap:16px;margin:16px 0}.lower section,.history-card{padding:21px 18px}h2{margin-bottom:18px}td small{display:none}details{padding:17px 18px}footer{padding:20px 0 27px}}
 @media(max-width:370px){main,.header-inner,footer{width:calc(100% - 22px)}article{padding:14px 11px}.metrics{gap:5px}.metrics>div{padding:9px 6px}.metrics strong{font-size:16px}.metrics small{font-size:10px}#chart{height:225px}#period{padding:8px 11px}.lower section,.history-card{padding:18px 13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Editorial wordmark echoing the serif section headings. */
-.hero h1.wordmark{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:7px;padding:2px 0 4px 17px;line-height:1;letter-spacing:normal}
-.wordmark:before{position:absolute;content:"";top:3px;bottom:4px;left:0;width:3px;border-radius:2px;background:var(--green)}
-.wordmark-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3.6vw,43px);font-weight:400;letter-spacing:-.035em;text-transform:none;line-height:1.08;color:var(--navy)}
-.wordmark-subtitle{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;font-weight:650;letter-spacing:.23em;text-transform:uppercase;line-height:1.3;color:var(--green)}
+/* Market summary uses the same gutters as the monthly portfolio. */
+header{--accent:#6fe3b5;--quiet:#abc3ce;--rule:#2b4759;font:14px/1.3 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.header-inner{display:grid;grid-template-columns:minmax(149px,24fr) minmax(228px,52fr) minmax(165px,24fr);padding:24px 0;gap:0;align-items:stretch}
+.market-label{font-size:clamp(13px,1.6vw,16px);line-height:21px;color:#cddee6}
+.sentiment,.timing,.exposure{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
+.sentiment{align-items:flex-start;padding-right:7px}
+#regime,.wordmark-name{font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.022em}
+#regime{font-size:clamp(27px,3.9vw,39px);margin:3px 0}
+#regime.long{font-size:clamp(21px,2.6vw,32px)}
+#direction{display:flex;align-items:center;gap:8px;font-size:clamp(16px,2.1vw,20px);color:var(--accent)}
+#market-date{font-size:clamp(12px,1.5vw,15px);color:var(--quiet);margin-top:6px}
+.timing{padding-inline:clamp(16px,3vw,43px);border-inline:1px solid var(--rule)}
+.timing-title{display:flex;gap:4px;justify-content:space-between;align-items:baseline;white-space:nowrap;color:var(--quiet)}
+#timing-score{font-size:clamp(18px,2.4vw,23px);color:#fff;line-height:1}
+.timing-plot{position:relative;height:clamp(73px,9.2vw,100px);margin-top:3px}
+#timing-scale span{position:absolute;left:0;transform:translateY(-50%)}
+#timing-lines{position:absolute;inset:0 6px 0 28px;color:#6fe3b5}
+#timing-lines svg{display:block;overflow:visible}
+#timing-end,#timing-focus i{position:absolute;left:100%;transform:translate(-50%,-50%);width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #6fe3b52b}
+#timing-focus{position:absolute;inset-block:0;width:1px;background:var(--quiet);color:white}
+#timing-slider{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:crosshair;touch-action:pan-y}
+#timing-lines:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+#timing-scale,#timing-months{font-size:clamp(11px,1.3vw,13px);color:var(--quiet)}
+#timing-months{display:flex;justify-content:space-between;margin-left:24px;line-height:18px}
+.exposure{align-items:center;text-align:center;padding-left:clamp(12px,2.3vw,30px);gap:6px}
+.meter{position:relative;width:clamp(88px,10.6vw,112px);aspect-ratio:1;margin:auto}
+.meter svg{display:block}
+.meter>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(12px,1.45vw,15px);color:#cddee6}
+.meter strong{font-size:clamp(25px,3.2vw,33px);line-height:1.1;letter-spacing:-.04em;color:white}
+.meter small{font:400 .66em Arial,Helvetica,sans-serif;color:white}
+#pending{font-size:clamp(12px,1.35vw,14px);color:var(--accent);line-height:1.2}
+#market-warning{color:#fbe2ae;text-align:center;font-size:13px;padding:0 16px 12px}
+.hero{margin:28px 0 26px}
+.hero h1.wordmark{display:flex;align-items:center;gap:clamp(14px,2vw,23px);font-size:inherit;width:auto;line-height:1}
+.wordmark-name{font-size:clamp(26px,3.5vw,35px);color:var(--navy)}
+.wordmark-subtitle{padding:6px 0 6px clamp(14px,2vw,23px);border-left:2px solid var(--green);font:700 clamp(11px,1.26vw,13px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--green)}
+footer{align-items:center}footer span{display:flex;align-items:center;gap:12px}
+footer img{width:48px;height:48px;background:var(--navy);border-radius:6px;object-fit:contain}
 #value,.metrics strong,#stocks,#history,#tip{font-variant-numeric:tabular-nums}
-@media(max-width:720px){.hero h1.wordmark{width:auto;gap:6px;padding-left:13px}.wordmark-name{font-size:clamp(24px,7.4vw,36px)}.wordmark-subtitle{font-size:11px;letter-spacing:.2em}}
+@media(max-width:800px){
+ .hero h1.wordmark{flex-direction:column;align-items:flex-start;gap:7px}
+ .wordmark-subtitle{padding:0 0 0 10px}
+ .wordmark-name{font-size:clamp(24px,7.7vw,30px)}
+ .hero{margin:22px 0 19px}
+}
+@media(max-width:620px){
+ .header-inner{grid-template-columns:1fr 1fr;row-gap:15px;padding:17px 0 15px}
+ .sentiment{justify-content:center;gap:5px}
+ .exposure{padding:0;gap:5px}
+ .timing{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--rule);padding:12px 0 0}
+ .timing-plot{height:65px}
+ .market-label{font-size:13px;line-height:17px}
+ #regime{font-size:clamp(26px,7.6vw,33px)}
+ #direction{gap:6px}
+ #market-date{margin-top:4px}
+ .meter{width:82px}
+ #pending{font-size:12px}
+}
+@media(max-width:370px){.market-label{font-size:12px}#direction{font-size:14px}#regime{font-size:25px}}
 </style>
-<header><div class="header-inner"><img width="76" height="76" alt="Blaasen AS" src="data:image/jpeg;base64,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"><span id="asof" hidden></span></div></header>
+<header>
+<div class="header-inner" aria-label="Markedssentiment på Oslo Børs" id="market">
+  <div class="sentiment">
+    <div class="market-label">Markedssentiment</div>
+    <strong id="regime"></strong>
+    <div id="direction"><svg width="21" height="18" viewBox="0 0 20 17" fill="none" aria-hidden="true"><path id="direction-path" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="trend"></span></div>
+    <time id="market-date"></time>
+  </div>
+  <div class="timing">
+    <div class="timing-title"><span class="market-label" id="timing-day">Markedstiming</span><span><b id="timing-score"></b> / 100</span></div>
+    <div class="timing-plot">
+      <div id="timing-scale"></div>
+      <div id="timing-lines">
+        <svg width="100%" height="100%" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="timing-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
+          <path id="timing-grid" stroke="#2a4858" fill="none" vector-effect="non-scaling-stroke"/>
+          <path id="timing-guide" stroke="#61828e" stroke-dasharray="3 4" fill="none" vector-effect="non-scaling-stroke"/>
+          <path id="timing-area" fill="url(#timing-fill)"/>
+          <path id="timing-curve" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span id="timing-end"></span><span id="timing-focus" hidden><i></i></span>
+        <input type="range" id="timing-slider" min="0" aria-label="Markedstimingsscore de siste tolv månedene. Bruk piltastene for å se daglige verdier.">
+      </div>
+    </div>
+    <div id="timing-months" aria-hidden="true"></div>
+  </div>
+  <div class="exposure">
+    <div class="market-label" id="exposure-label">Anbefalt eksponering</div>
+    <div class="meter">
+      <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" fill="none" stroke-width="6">
+        <circle cx="50" cy="50" r="45" stroke="#2b4759"/>
+        <circle id="allocation-arc" cx="50" cy="50" r="45" stroke="var(--accent)" pathLength="100" transform="rotate(-90 50 50)" stroke-linecap="round"/>
+      </svg>
+      <div><strong><span id="allocation"></span><small> %</small></strong><span>i aksjer</span></div>
+    </div>
+    <span id="pending" hidden></span>
+  </div>
+</div>
+<div id="market-warning" role="status" hidden></div>
+</header>
 <main><div class="row hero"><h1 class="wordmark" aria-label="Gogstadporteføljen - månedsutvalg"><span class="wordmark-name">Gogstadporteføljen</span><span class="wordmark-subtitle">Månedsutvalg</span></h1><nav aria-label="Velg måned"><button id="prev" aria-label="Forrige måned">‹</button><select id="month" aria-label="Måned"></select><button id="next" aria-label="Neste måned">›</button></nav></div>
 <p class="note" id="status" role="status" hidden></p>
 <article><div class="row summary"><div><small id="valueLabel"></small><div id="value"></div></div><button id="period"></button></div><div class="metrics" id="metrics" aria-live="polite"></div><div id="chart" tabindex="0" aria-label="Avkastning per børsdag. Bruk piltastene for å se tallene."></div><div class="legend"><span>Gogstadporteføljen</span><span>Oslo Børs</span><small id="dates"></small></div></article>
 <div class="lower"><section><h2 id="stocksHeading">Månedens fem aksjer</h2><table><thead><tr><th>Selskap</th><th>Startvekt</th><th>Avkastning</th></tr></thead><tbody id="stocks"></tbody></table></section><section><h2>Endringer ved månedsskiftet</h2><div id="changes"></div><p class="note" id="since"></p></section></div>
 <section class="history-card"><h2>Måned for måned</h2><div id="history"></div></section>
-<details><summary>Slik er porteføljen beregnet</summary><p>Historikken for 2026 er simulert og representerer ikke faktiske handler.</p><p>Startverdien er 100 ved sluttkurs 2. januar 2026. Fem aksjer vektes likt med 20 % hver ved månedlig rebalansering. Hele den opparbeidede verdien, inklusive utbytte, reinvesteres. Avkastningen er før kostnader og skatt. Sammenligningen med Oslo Børs er prosentvis utvikling over samme periode.</p><p>Modellens vekting: Lang og kort trend 40 %, MACD 30 %, RSI 15 %, SQ 10 % og TQ 5 %. Utvalget baseres på tilgjengelige kursdata før kjøpsdatoen.</p><p>Avkastningen oppdateres fra Blaasen Alpha når sluttkursene er tilgjengelige. Godkjente utvalg kobles til avkastningsserien uten manglende børsdager.</p></details>
-</main><footer>Kun for å følge utviklingen. Ingen investeringsanbefaling.<span>Svein Alexander Gogstad</span></footer>
+<details><summary>Slik er porteføljen beregnet</summary><p>Historikken for 2026 er simulert og representerer ikke faktiske handler.</p><p>Startverdien er 100 ved sluttkurs 2. januar 2026. Fem aksjer vektes likt med 20 % hver ved månedlig rebalansering. Hele den opparbeidede verdien, inklusive utbytte, reinvesteres. Avkastningen er før kostnader og skatt. Sammenligningen med Oslo Børs er prosentvis utvikling over samme periode.</p><p>Modellens vekting: Lang og kort trend 40 %, MACD 30 %, RSI 15 %, SQ 10 % og TQ 5 %. Utvalget baseres på tilgjengelige kursdata før kjøpsdatoen.</p><p>Avkastningen oppdateres fra Blaasen Alpha når sluttkursene er tilgjengelige. Godkjente utvalg kobles til avkastningsserien uten manglende børsdager.</p><p>Markedssignalet fra Blaasen Alpha viser modellens aksjeandel etter bekreftelse. Pilen ved aksjeandelen viser et foreløpig signal. Modellen endrer andelen når det nye nivået har holdt seg i tre børsdager på rad eller scoren har passert grensen med minst fem poeng. Dette endrer ikke vektingen av de fem aksjene eller avkastningen som vises her.</p></details>
+</main><footer>Kun for å følge utviklingen. Ingen investeringsanbefaling.<span><img width="48" height="48" alt="Blaasen AS" src="data:image/jpeg;base64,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">Svein Alexander Gogstad</span></footer>
 <script>
 const API='https://c--56bc9b4a-8a23-43fa-8edb-5598555706cb-prod.lovable.cloud/functions/v1/gogstad-public?model=qualitative',names={"AKRBP":"Aker BP","ATEA":"Atea","BAKKA":"P/F Bakkafrost","BWLPG":"BW LPG","DNB":"DNB Bank","DOFG":"DOF Group","ELK":"Elkem","EPR":"Europris","EQNR":"Equinor","FRO":"Frontline","GJF":"Gjensidige Forsikring","HAUTO":"Höegh Autoliners","HEX":"Hexagon Composites","KIT":"Kitron","LSG":"Lerøy Seafood Group","MING":"SpareBank 1 SMN","MPCC":"MPC Container Ships","NHY":"Norsk Hydro","NOD":"Nordic Semiconductor","NONG":"SpareBank 1 Nord-Norge","PROT":"Protector Forsikring","SALM":"SalMar","SMOP":"Smartoptics Group","SPOL":"SpareBank 1 Østlandet","STB":"Storebrand","SUBC":"Subsea 7","TGS":"TGS","VAR":"Vår Energi","VEI":"Veidekke","WAWI":"Wallenius Wilhelmsen","YAR":"Yara International"},$=id=>document.getElementById(id),fmt=(v,n=2)=>(v>0?'+':'')+v.toFixed(n).replace('.',',').replace('-','−'),color=v=>v<0?'down':'up',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=t=>esc(names[t]||t),date=(d,y=false)=>new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:y?'numeric':undefined})
 let sel=$('month'),chart=$('chart')
@@ -114,7 +202,7 @@ stats=data.map(({rows,month,source},i)=>{
  })
  return {opening,wealth,month,source,end:series.length,ret:100*(wealth/opening-1),idx:100*(rows.at(-1)[1]/rows[0][1]-1)}
 })
-$('asof').textContent=(data.at(-1).kind==='approved'?'Modellportefølje · ':'Simulert historikk · ')+date(series.at(-1)[0],true)
+
 $('period').onclick=()=>{cumulative=!cumulative;show()}
 sel.options.length=0
 data.forEach(({month},i)=>{let s=new Date(month+'-01'+'T12:00').toLocaleString('nb-NO',{month:'long',year:'numeric'});sel.add(new Option(s[0].toUpperCase()+s.slice(1),i))})
@@ -190,4 +278,140 @@ fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(p=>{
  if(result.updated)load(result.history);
  note(result.gap?'Neste godkjente måned kan ikke kobles til før historikken er komplett.':p.historyMode==='qualitative-2026'?p.message||'':'');
 }).catch(()=>note('Kunne ikke hente status fra Blaasen Alpha. Viser lagret historikk.'));
-</script></html>
+</script>
+<script>
+(() => {
+  const api = new URL(API);
+  api.search = '?view=market';
+  const saved = {"asOf":"2026-12-18","regime":"RISK ON","trend":"IMPROVING","exposure":75,"signal":90,"stale":false,"series":[["2025-12-18",69.2],["2025-12-19",70.49],["2025-12-22",69.67],["2025-12-23",70.1],["2025-12-29",74.13],["2025-12-30",75.59],["2026-01-02",75.01],["2026-01-05",73.07],["2026-01-06",74.79],["2026-01-07",70.75],["2026-01-08",71.7],["2026-01-09",72.68],["2026-01-12",71.48],["2026-01-13",70.82],["2026-01-14",71.3],["2026-01-15",70.8],["2026-01-16",71.79],["2026-01-19",64.83],["2026-01-20",63.09],["2026-01-21",65.49],["2026-01-22",66.43],["2026-01-23",67],["2026-01-26",65.18],["2026-01-27",66.1],["2026-01-28",64.06],["2026-01-29",61.63],["2026-01-30",62.74],["2026-02-02",64.11],["2026-02-03",66.72],["2026-02-04",67.68],["2026-02-05",70.34],["2026-02-06",71.92],["2026-02-09",73.88],["2026-02-10",74.64],["2026-02-11",73.27],["2026-02-12",75.54],["2026-02-13",71.39],["2026-02-16",75.95],["2026-02-17",72.98],["2026-02-18",78.75],["2026-02-19",78.32],["2026-02-20",81.2],["2026-02-23",78.62],["2026-02-24",80.49],["2026-02-25",78.31],["2026-02-26",76.95],["2026-02-27",78.39],["2026-03-02",79.1],["2026-03-03",74.05],["2026-03-04",76.98],["2026-03-05",75.13],["2026-03-06",71.23],["2026-03-09",73.19],["2026-03-10",74.31],["2026-03-11",74.1],["2026-03-12",74.73],["2026-03-13",77.22],["2026-03-16",78.63],["2026-03-17",79.97],["2026-03-18",79.6],["2026-03-19",76.77],["2026-03-20",71.74],["2026-03-23",69.71],["2026-03-24",68.51],["2026-03-25",71.19],["2026-03-26",72.53],["2026-03-27",67.73],["2026-03-30",71.25],["2026-03-31",78.03],["2026-04-01",79.64],["2026-04-07",81.21],["2026-04-08",82.04],["2026-04-09",83.63],["2026-04-10",81.91],["2026-04-13",78.76],["2026-04-14",77.51],["2026-04-15",70.27],["2026-04-16",66],["2026-04-17",57.45],["2026-04-20",56.56],["2026-04-21",56.38],["2026-04-22",55.78],["2026-04-23",55.63],["2026-04-24",55],["2026-04-27",54.87],["2026-04-28",56.31],["2026-04-29",58.3],["2026-04-30",60.96],["2026-05-04",61.93],["2026-05-05",60.38],["2026-05-06",57.81],["2026-05-07",55.04],["2026-05-08",51.53],["2026-05-11",52.11],["2026-05-12",52.36],["2026-05-13",51.8],["2026-05-15",55.21],["2026-05-18",60.71],["2026-05-19",64.44],["2026-05-20",64.72],["2026-05-21",65.9],["2026-05-22",65.67],["2026-05-26",66.31],["2026-05-27",60.86],["2026-05-28",59.62],["2026-05-29",57.25],["2026-06-01",55.81],["2026-06-02",52.92],["2026-06-03",52.26],["2026-06-04",51.32],["2026-06-05",53.07],["2026-06-08",53.83],["2026-06-09",55.01],["2026-06-10",54.52],["2026-06-11",57.49],["2026-06-12",60.16],["2026-06-15",56.05],["2026-06-16",53.73],["2026-06-17",54.43],["2026-06-18",51.68],["2026-06-19",53.66],["2026-06-22",55.19],["2026-06-23",53.74],["2026-06-24",54.98],["2026-06-25",54.51],["2026-06-26",51.51],["2026-06-29",52.1],["2026-06-30",53.51],["2026-07-01",53.17],["2026-07-02",59.87],["2026-07-03",60.47],["2026-07-06",58.78],["2026-07-07",59.77],["2026-07-08",61.08],["2026-07-09",56.44],["2026-07-10",55.84],["2026-07-13",60.42],["2026-07-14",63.03],["2026-07-15",62.64],["2026-07-16",59.63],["2026-07-17",58.52],["2026-07-20",56.56],["2026-07-21",59.52],["2026-07-22",63.27],["2026-07-23",66.17],["2026-07-24",65.83],["2026-07-27",65],["2026-07-28",63.58],["2026-07-29",63.53],["2026-07-30",65.52],["2026-07-31",68.34],["2026-08-03",70.15],["2026-08-04",66.16],["2026-08-05",63.17],["2026-08-06",65],["2026-08-07",64.91],["2026-08-10",64.51],["2026-08-11",67.14],["2026-08-12",68.21],["2026-08-13",69.76],["2026-08-14",71.72],["2026-08-17",73.14],["2026-08-18",72.15],["2026-08-19",69.67],["2026-08-20",69.61],["2026-08-21",70.89],["2026-08-24",70.31],["2026-08-25",71.71],["2026-08-26",73.26],["2026-08-27",70.52],["2026-08-28",71.04],["2026-08-31",71.7],["2026-09-01",69.88],["2026-09-02",68.59],["2026-09-03",68.42],["2026-09-04",68.1],["2026-09-07",65.78],["2026-09-08",69.3],["2026-09-09",69.03],["2026-09-10",66.33],["2026-09-11",66.57],["2026-09-14",64.1],["2026-09-15",64.57],["2026-09-16",66.55],["2026-09-17",72.25],["2026-09-18",66.85],["2026-09-21",65.69],["2026-09-22",64.31],["2026-09-23",64.69],["2026-09-24",60.65],["2026-09-25",60.39],["2026-09-28",61.88],["2026-09-29",59.13],["2026-09-30",59.15],["2026-10-01",55.77],["2026-10-02",55.36],["2026-10-05",55.01],["2026-10-06",53.86],["2026-10-07",52.32],["2026-10-08",53.03],["2026-10-09",55.13],["2026-10-12",55.63],["2026-10-13",59.45],["2026-10-14",62.65],["2026-10-15",60.38],["2026-10-16",62.54],["2026-10-19",63.97],["2026-10-20",62.24],["2026-10-21",67.91],["2026-10-22",62.13],["2026-10-23",61.64],["2026-10-26",67.26],["2026-10-27",68.38],["2026-10-28",67.85],["2026-10-29",73.25],["2026-10-30",72.26],["2026-11-02",66.07],["2026-11-03",63.7],["2026-11-04",64.38],["2026-11-05",60.28],["2026-11-06",54.19],["2026-11-09",61.11],["2026-11-10",60.51],["2026-11-11",63.46],["2026-11-12",64.83],["2026-11-13",66.8],["2026-11-16",63.67],["2026-11-17",61.64],["2026-11-18",53.91],["2026-11-19",57.6],["2026-11-20",48.83],["2026-11-23",51.53],["2026-11-24",50.21],["2026-11-25",48.2],["2026-11-26",51.09],["2026-11-27",56.88],["2026-11-30",58.75],["2026-12-01",64.13],["2026-12-02",67.42],["2026-12-03",68.64],["2026-12-04",69.55],["2026-12-07",71.82],["2026-12-08",72.48],["2026-12-09",75.09],["2026-12-10",71.75],["2026-12-11",61.83],["2026-12-14",51.71],["2026-12-15",56.24],["2026-12-16",55.33],["2026-12-17",59.23],["2026-12-18",65.66]]};
+  const directions = {
+    IMPROVING:['Improving','M1 14 7 8l3.3 3.3L18 3.6m-6 0h6v6','#6fe3b5'],
+    STABLE:['Stable','M1 8.5H18m-5-5 5 5-5 5','#c6dbe3'],
+    DETERIORATING:['Deteriorating','M1 3 7 9l3.3-3.3L18 13.4m-6 0h6v-6','#ffae97']
+  };
+  const day = new Intl.DateTimeFormat('nb-NO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const month = new Intl.DateTimeFormat('nb-NO',{month:'short',timeZone:'UTC'});
+  const number = new Intl.NumberFormat('nb-NO',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const pct = n => Number.isFinite(n) && n>=0 && n<=100;
+  const valid = d => d && ['STRONG RISK ON','RISK ON','NEUTRAL','DEFENSIVE','RISK OFF'].includes(d.regime)
+    && Object.hasOwn(directions,d.trend) && pct(d.signal) && pct(d.exposure)
+    && Array.isArray(d.series) && d.series.length>1 && d.series.length<=370
+    && d.series.at(-1)[0]===d.asOf && d.series.every(([date,v],i,a)=>
+      /^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) && pct(v) && (!i||date>a[i-1][0]));
+  const slider=$('timing-slider'), focus=$('timing-focus'), lines=$('timing-lines');
+  const key='gogstad-market-v1';
+  let current=saved, positions=[], heights=[], busy=false, checked=0;
+  try {
+    const cached=JSON.parse(localStorage.getItem(key));
+    if(valid(cached) && cached.asOf>saved.asOf && Date.parse(cached.asOf)<=Date.now())current=cached;
+  } catch {}
+  function inspect(index,active=true){
+    const [dateStr,score]=current.series[index];
+    const stamp=date(dateStr,true);
+    slider.value=String(index);
+    slider.setAttribute('aria-valuetext',stamp+', '+number.format(score)+' av 100');
+    focus.hidden=!active;
+    focus.style.left=positions[index]*100+'%';
+    focus.firstElementChild.style.top=heights[index]+'%';
+    $('timing-day').textContent=active?stamp:'Markedstiming';
+    $('timing-score').textContent=number.format(score);
+  }
+  function reset(){inspect(current.series.length-1,false)}
+  function draw(d){
+    const rows=d.series, first=Date.parse(rows[0][0]), end=Date.parse(d.asOf);
+    const values=rows.map(r=>r[1]);
+    const low=Math.max(0,Math.min(41,Math.floor(Math.min(...values)-4)));
+    const high=Math.min(100,Math.max(87,Math.ceil(Math.max(...values)+3)));
+    const y=v=>100*(high-v)/(high-low);
+    positions=rows.map(r=>(Date.parse(r[0])-first)/(end-first));
+    heights=values.map(y);
+    const scale=$('timing-scale');
+    scale.replaceChildren();
+    let grid='';
+    const marks=low===41 && high===87?[50,65,80]:[0.16,0.5,0.84].map(p=>Math.round((low+p*(high-low))/5)*5);
+    marks.forEach((v,i)=>{
+      const label=document.createElement('span');
+      label.textContent=v;
+      label.style.top=y(v)+'%';
+      scale.append(label);
+      const path='M0 '+y(v)+'H1000';
+      if(i===1)$('timing-guide').setAttribute('d',path);
+      else grid+=path;
+    });
+    $('timing-grid').setAttribute('d',grid);
+    const curve=positions.map((p,i)=>(i?'L':'M')+(1000*p).toFixed(2)+' '+heights[i].toFixed(2)).join('');
+    $('timing-curve').setAttribute('d',curve);
+    $('timing-area').setAttribute('d',curve+'V100H0Z');
+    $('timing-end').style.top=heights.at(-1)+'%';
+    $('timing-months').replaceChildren(...[0,1,2,3,4].map(i=>{
+      const stamp=new Date(first+(end-first)*i/4);
+      const el=document.createElement('span');
+      el.textContent=month.format(stamp)+(i===0||i===4?' '+String(stamp.getUTCFullYear()).slice(-2):'');
+      return el;
+    }));
+    slider.max=String(rows.length-1);
+    const [label,path,color]=directions[d.trend];
+    $('market').style.setProperty('--accent',d.regime==='RISK OFF'||d.regime==='DEFENSIVE'?'#ffbb91':d.regime==='NEUTRAL'?'#cfdeea':'#6fe3b5');
+    $('regime').textContent=d.regime;
+    $('regime').classList.toggle('long',d.regime.length>8);
+    $('trend').textContent=label;
+    $('direction').style.color=color;
+    $('direction-path').setAttribute('d',path);
+    $('market-date').dateTime=d.asOf;
+    $('market-date').textContent=day.format(end);
+    $('allocation').textContent=d.exposure;
+    $('allocation-arc').setAttribute('stroke-dasharray',d.exposure+' '+(100-d.exposure));
+    $('allocation-arc').style.visibility=d.exposure?'visible':'hidden';
+    const up=d.signal>d.exposure;
+    $('pending').textContent=d.signal===d.exposure?'':(up?'↗ Signal om økning til ':'↘ Signal om kutt til ')+d.signal+' %';
+    $('pending').style.color=up?'#6fe3b5':'#ffb097';
+    reset();
+  }
+  function status(message){
+    $('market-warning').textContent=message;
+    $('market-warning').hidden=!message;
+    $('exposure-label').textContent=message?'Sist bekreftet eksponering':'Anbefalt eksponering';
+    $('pending').hidden=!!message||current.exposure===current.signal;
+  }
+  function pointAt(e){
+    const box=lines.getBoundingClientRect();
+    const f=Math.min(1,Math.max(0,(e.clientX-box.left)/box.width));
+    let i=positions.findIndex(p=>p>=f);
+    if(i<0)i=positions.length-1;
+    if(i>0&&f-positions[i-1]<positions[i]-f)i--;
+    inspect(i);
+  }
+  slider.addEventListener('input',()=>inspect(slider.valueAsNumber));
+  slider.addEventListener('pointermove',pointAt);
+  slider.addEventListener('pointerdown',pointAt);
+  slider.addEventListener('pointerleave',reset);
+  slider.addEventListener('pointercancel',reset);
+  slider.addEventListener('blur',reset);
+  slider.addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
+  async function refresh(){
+    if(busy||document.hidden||Date.now()-checked<60000)return;
+    busy=true;
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(api,{signal:controller.signal,cache:'no-store',credentials:'omit'});
+      if(!response.ok)throw Error();
+      const d=await response.json();
+      if(!valid(d)||d.asOf<current.asOf||Date.parse(d.asOf)>Date.now())throw Error();
+      current=d;
+      draw(current);
+      status(d.stale?'Ny måling er ennå ikke klar. Viser siste bekreftede tall.':'');
+      try{localStorage.setItem(key,JSON.stringify(d))}catch{}
+      checked=Date.now();
+    }catch{
+      status('Kunne ikke oppdatere markedstallene. Viser siste lagrede måling.');
+    }finally{busy=false;clearTimeout(timer)}
+  }
+  draw(current);
+  status('Henter siste måling …');
+  refresh();
+  setInterval(refresh,15*60*1000);
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('online',refresh);
+})();
+</script>
+</html>
