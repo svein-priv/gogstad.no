@@ -85,8 +85,8 @@ header{--accent:#6fe3b5;--quiet:#abc3ce;--rule:#2b4759;font:14px/1.3 Arial,Helve
 .market-label{font-size:clamp(13px,1.6vw,16px);line-height:21px;color:#cddee6}
 .sentiment,.timing,.exposure{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
 .sentiment{align-items:flex-start;padding-right:7px}
-#regime,.wordmark-name{font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.022em}
-#regime{font-size:clamp(27px,3.9vw,39px);margin:3px 0}
+#regime,.wordmark-name{font-family:Arial,Helvetica,sans-serif;font-size:clamp(27px,3.9vw,39px);line-height:1.1;letter-spacing:-.022em}
+#regime{font-weight:700;margin:3px 0}
 #regime.long{font-size:clamp(21px,2.6vw,32px)}
 #direction{display:flex;align-items:center;gap:8px;font-size:clamp(16px,2.1vw,20px);color:var(--accent)}
 #market-date{font-size:clamp(12px,1.5vw,15px);color:var(--quiet);margin-top:6px}
@@ -113,7 +113,7 @@ header{--accent:#6fe3b5;--quiet:#abc3ce;--rule:#2b4759;font:14px/1.3 Arial,Helve
 #market-warning{color:#fbe2ae;text-align:center;font-size:13px;padding:0 16px 12px}
 .hero{margin:28px 0 26px}
 .hero h1.wordmark{display:flex;align-items:center;gap:clamp(14px,2vw,23px);font-size:inherit;width:auto;line-height:1}
-.wordmark-name{font-size:clamp(26px,3.5vw,35px);color:var(--navy)}
+.wordmark-name{font-weight:400;color:var(--navy)}
 .wordmark-subtitle{padding:6px 0 6px clamp(14px,2vw,23px);border-left:2px solid var(--green);font:700 clamp(11px,1.26vw,13px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--green)}
 footer{align-items:center}footer span{display:flex;align-items:center;gap:12px}
 footer img{width:48px;height:48px;background:var(--navy);border-radius:6px;object-fit:contain}
@@ -121,7 +121,6 @@ footer img{width:48px;height:48px;background:var(--navy);border-radius:6px;objec
 @media(max-width:800px){
  .hero h1.wordmark{flex-direction:column;align-items:flex-start;gap:7px}
  .wordmark-subtitle{padding:0 0 0 10px}
- .wordmark-name{font-size:clamp(24px,7.7vw,30px)}
  .hero{margin:22px 0 19px}
 }
 @media(max-width:620px){
@@ -131,13 +130,13 @@ footer img{width:48px;height:48px;background:var(--navy);border-radius:6px;objec
  .timing{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--rule);padding:12px 0 0}
  .timing-plot{height:65px}
  .market-label{font-size:13px;line-height:17px}
- #regime{font-size:clamp(26px,7.6vw,33px)}
+ #regime,.wordmark-name{font-size:clamp(26px,7.6vw,33px)}
  #direction{gap:6px}
  #market-date{margin-top:4px}
  .meter{width:82px}
  #pending{font-size:12px}
 }
-@media(max-width:370px){.market-label{font-size:12px}#direction{font-size:14px}#regime{font-size:25px}}
+@media(max-width:370px){.market-label{font-size:12px}#direction{font-size:14px}#regime,.wordmark-name{font-size:25px}}
 </style>
 <header>
 <div class="header-inner" aria-label="Markedssentiment på Oslo Børs" id="market">
