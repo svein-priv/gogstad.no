@@ -33,14 +33,14 @@ small{display:block;margin-top:8px}
 .lead{font-size:17px;margin-top:16px}
 .links{gap:12px 22px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font:15px/1.5 Arial,sans-serif}
 .profile,.cards{display:grid;gap:20px;align-items:start}
-.profile{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+.profile{grid-template-columns:minmax(0,1fr);max-width:920px}.profile+footer{max-width:920px}.profile p{max-width:none}
 .profile h2,.reading h2{margin-top:26px}
 .press h2{margin:0}
 .press h3{margin-top:12px}
 .press h3 a,.listing h2 a{font-weight:400;color:var(--navy)}
 .press h3 a:hover,.listing h2 a:hover{color:var(--green)}
 .press small,.listing small{color:#086852;font-weight:600}
-.press small{padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+.press small{margin-top:16px;color:#536976;font-weight:400}
 .listing,.model>section,.cards{margin-top:20px}
 .listing small{margin:0 0 10px}
 .listing{position:relative;padding-right:100px}
