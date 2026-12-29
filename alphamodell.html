@@ -2,7 +2,29 @@
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gogstad Alphamodell | Slik velger Svein Alexander Gogstad aksjer</title><meta name="description" content="Slik bruker Svein Alexander Gogstad trend, MACD, RSI og relativ styrke til å velge fem aksjer på Oslo Børs. Se modellen forklart med et regneeksempel."><link rel="canonical" href="https://www.gogstad.no/alphamodell.html"><meta property="og:locale" content="nb_NO"><meta property="og:site_name" content="Gogstadporteføljen"><meta property="og:type" content="website"><meta property="og:title" content="Gogstad Alphamodell | Slik velger Svein Alexander Gogstad aksjer"><meta property="og:description" content="Slik bruker Svein Alexander Gogstad trend, MACD, RSI og relativ styrke til å velge fem aksjer på Oslo Børs. Se modellen forklart med et regneeksempel."><meta property="og:url" content="https://www.gogstad.no/alphamodell.html"><meta property="og:image" content="https://www.gogstad.no/gogstad.png?v=3"><meta property="og:image:alt" content="Svein Alexander Gogstad og Gogstadporteføljen"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.gogstad.no/svein-gogstad.html#svein","name":"Svein Alexander Gogstad","url":"https://www.gogstad.no/svein-gogstad.html","sameAs":["https://no.linkedin.com/in/svein-a-gogstad"],"jobTitle":"Daglig leder","worksFor":{"@type":"Organization","name":"Krysse AS"}},{"@type":"WebSite","@id":"https://www.gogstad.no/#site","name":"Gogstadporteføljen","alternateName":"Svein Alexander Gogstad","url":"https://www.gogstad.no/","inLanguage":"nb-NO","author":{"@id":"https://www.gogstad.no/svein-gogstad.html#svein"}},{"@type":"WebPage","url":"https://www.gogstad.no/alphamodell.html","name":"Gogstad Alphamodell | Slik velger Svein Alexander Gogstad aksjer","description":"Slik bruker Svein Alexander Gogstad trend, MACD, RSI og relativ styrke til å velge fem aksjer på Oslo Børs. Se modellen forklart med et regneeksempel.","inLanguage":"nb-NO","isPartOf":{"@id":"https://www.gogstad.no/#site"}}]}</script>
 <link rel="icon" type="image/png" sizes="256x256" href="skip.png">
-<link rel="stylesheet" href="undersider.css?v=2"><link rel="stylesheet" href="banner.css"><style>.model p,.model li{max-width:none;text-wrap:pretty}.model .factor{white-space:nowrap}</style></head><body><header class="mast"><div class="mast-top"><div class="mast-row"><a class="brand" href="./" aria-label="Tilbake til Gogstadporteføljen"><img src="skip.png" width="46" height="46" alt="">Gogstadporteføljen</a><nav aria-label="Hovedmeny"><a href="markedskommentarer.html"><span class="long">Markedskommentarer</span><span class="compact">Kommentarer</span></a><a href="alphamodell.html" aria-current="page">Alphamodellen</a><a href="svein-gogstad.html">Om meg</a></nav></div></div></header><script src="banner.js" defer></script><main class="model"><div class="panel"><h1>Gogstad Alphamodell</h1>
+<link rel="stylesheet" href="undersider.css?v=2"><link rel="stylesheet" href="banner.css"><style>.model p,.model li{max-width:none;text-wrap:pretty}.model .factor{white-space:nowrap}#sq{--stock:#bf4850;--bench:#3869bb;--gain:#08795f}
+#sq .sq-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:30px;align-items:center;margin:22px 0 14px}
+#sq figure{margin:0;min-width:0}
+#sq figcaption{display:flex;flex-wrap:wrap;gap:6px 20px;font:600 14px/1.5 Arial,sans-serif}
+#sq figcaption span{display:flex;align-items:center;gap:7px}
+#sq figcaption span:before{content:"";width:21px;height:3px;background:var(--stock);border-radius:2px}
+#sq figcaption span:nth-child(2):before{background:var(--bench)}
+#sq figcaption span:last-child:before{background:#96e2bf;height:12px;width:16px}
+#sq svg{display:block;width:100%;font:13px Arial,sans-serif;fill:#486170}
+#sq .sq-demo{padding:20px;border:1px solid var(--line);border-radius:14px;background:#f4f8f6}
+#sq .sq-pair{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 15px/1.3 Arial,sans-serif}
+#sq .sq-pair output{white-space:nowrap;font-size:clamp(23px,6.5vw,30px);color:var(--navy);letter-spacing:-.02em}
+#sq .sq-demo p{margin-top:8px;font-size:14px;line-height:1.5}
+#sq .sq-demo table{margin:10px 0 18px;font-size:14px}
+#sq .sq-demo :is(td,th){padding:7px 0}
+#sq input{width:100%;margin:12px 0 0;accent-color:#08795f;cursor:pointer}
+#sq .sq-ends{display:flex;justify-content:space-between;font-size:12px;color:#506672}
+#sq button{font:600 13px Arial,sans-serif;color:#086852;background:none;border:none;padding:8px 0 0;cursor:pointer}
+#sq button:hover{text-decoration:underline}
+#sq details p{font-size:14px}
+@media(max-width:930px){#sq .sq-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:520px){#sq .sq-demo{padding:14px}#sq figcaption{font-size:13px;gap:4px 14px}#sq .sq-demo table{font-size:13px}}
+</style></head><body><header class="mast"><div class="mast-top"><div class="mast-row"><a class="brand" href="./" aria-label="Tilbake til Gogstadporteføljen"><img src="skip.png" width="46" height="46" alt="">Gogstadporteføljen</a><nav aria-label="Hovedmeny"><a href="markedskommentarer.html"><span class="long">Markedskommentarer</span><span class="compact">Kommentarer</span></a><a href="alphamodell.html" aria-current="page">Alphamodellen</a><a href="svein-gogstad.html">Om meg</a></nav></div></div></header><script src="banner.js" defer></script><main class="model"><div class="panel"><h1>Gogstad Alphamodell</h1>
 <p class="lead">Hvorfor kan en aksje være verdt å beholde, men mindre aktuell å kjøpe?<br>Gogstad Alphamodell vurderer både styrken i trenden og tidspunktet for et nytt kjøp.</p>
 </div><section class="panel"><h2>Fjordvik ASA</h2><small>Fiktiv aksje · 120 børsdager</small>
 <p>Ved A og B er kursen nesten den samme. Følg de stiplede linjene ned til MACD. Ved A ligger den blå linjen over den oransje. Ved B har den akkurat krysset under.</p>
@@ -14,6 +36,33 @@
 <article class="panel" style="--tone:#b53146"><b>B · Børsdag 67 · 118,41 kr</b><h3>Nytt kjøp sperres</h3><p>MACD krysser under signallinjen. Det sperrer for nytt kjøp denne dagen og de to neste børsdagene, med mindre MACD krysser opp igjen. Krysset utløser ingen automatisk realisering.</p></article>
 <article class="panel" style="--tone:#00755e"><b>C · Børsdag 89 · 111,50 kr</b><h3>Mulig inngang</h3><p>MACD krysser opp. Kursen ligger 16,2 % opp i kanalen og får ingen kanaltrekk. Aksjen må fortsatt oppfylle de øvrige kjøpskravene og nå opp i rangeringen.</p></article>
 </div>
+<section class="panel" id="sq">
+<h2>SQ (Speed Quality)</h2>
+<p>Hvor mye avkastning får vi igjen for risikoen vi tar? I Gogstad Alphamodell sammenligner vi trenden i aksjen med trenden i Oslo Børs hovedindeks (OSEBX) over samme periode.</p>
+<div class="sq-grid">
+<figure>
+<figcaption><span>Fjordvik ASA</span><span>OSEBX</span><span>Indrefileten</span></figcaption>
+<svg id="sq-plot" role="img" aria-label="To normalfordelingskurver. Det grønne feltet viser hvor aksjens kurve ligger over indeksens ved positiv avkastning."></svg>
+<small>Fiktivt eksempel. Kurvene er sentrert rundt trendavkastningen, og bredden viser hvor mye avkastningen svinger.</small>
+</figure>
+<div class="sq-demo">
+<div class="sq-pair"><span>Fjordvik mot OSEBX</span><output id="sq-score" for="sq-risk">SQ 1,50</output></div>
+<p id="sq-reading"></p>
+<table aria-label="Årlige tall i eksemplet"><thead><tr><th>Årlige tall</th><th>Fjordvik</th><th>OSEBX</th></tr></thead>
+<tbody><tr><td>Trendavkastning</td><td>24 %</td><td>12 %</td></tr>
+<tr><td>Volatilitet</td><td id="sq-vol">20 %</td><td>15 %</td></tr>
+<tr><td>Avkastning / risiko</td><td id="sq-speed">1,20</td><td>0,80</td></tr></tbody></table>
+<label for="sq-risk" class="sq-pair">Endre aksjens volatilitet</label>
+<input type="range" id="sq-risk" min="15" max="40" value="20" step="1">
+<div class="sq-ends"><span>15 %</span><span>40 %</span></div>
+<button type="button" id="sq-reset">Tilbakestill eksemplet</button>
+</div></div>
+<p><strong>Det grønne feltet er «indrefileten».</strong> Det viser forskjellen der aksjens røde kurve ligger over indeksens blå kurve ved positiv avkastning. Men større svingninger gir også større rom for tap. Prøv å øke volatiliteten til 30 %. Da er trendavkastningen i aksjen fortsatt dobbelt så høy som i indeksen, men det er også risikoen. SQ blir dermed 1,00.</p>
+<details><summary>Hvordan beregnes SQ?</summary>
+<p>Vi deler først årlig trendavkastning på årlig volatilitet for både aksjen og indeksen. Deretter deler vi aksjens resultat på indeksens. Med startverdiene i eksemplet blir det (24 / 20) / (12 / 15) = 1,50.</p>
+<p>SQ over 1 betyr at aksjen har hatt høyere trendavkastning per enhet risiko enn indeksen. Arealet mellom kurvene inngår ikke i beregningen. I modellen beregnes trendavkastningen fra en rett linje tilpasset sluttkursene, mens volatiliteten bygger på daglige kursendringer i prosent. SQ beregnes bare når indeksens trendavkastning delt på volatilitet er større enn 0,01 og datagrunnlaget er tilstrekkelig.</p>
+</details>
+</section>
 <section class="panel"><h2>Slik velges de fem aksjene</h2>
 <ol><li><strong>Ranger aksjene.</strong> Lang og kort trend gir til sammen inntil 40 poeng, MACD 30, RSI 15, <span class="factor">SQ (Speed Quality) 10</span> og <span class="factor">TQ (Timing Quality) 5</span>.</li>
 <li><strong>Behold aksjer som fortsatt ligger blant de fem beste.</strong> Her brukes grunnscoren før kanaltrekk.</li>
@@ -23,4 +72,36 @@
 <details><summary>Hva betyr RSI, SQ og TQ?</summary><p>RSI måler styrken i de siste kursbevegelsene. Høy RSI gir et varsel og inngår i grunnscoren. SQ (Speed Quality) sammenligner risikojustert trendavkastning med OSEBX i samme periode. TQ (Timing Quality) viser hvor langt kursen ligger fra den beregnede trenden, målt mot vanlige kursavvik.</p></details>
 <details><summary>Hva kan sperre et nytt kjøp?</summary><p>Et ferskt salgskryss i MACD, negativ eller manglende SQ, ukjent trend eller kanal, manglende bekreftelse på brudd ut av en fallende trend eller en justert inngangsscore under 45. Inngangsscoren er en egen kontroll som kommer i tillegg til grunnscoren.</p></details>
 </section></main><footer><p>Eksemplet forklarer hvordan Gogstad Alphamodell virker. Det er ingen investeringsanbefaling.</p></footer>
-<script>const plot=document.querySelector('.plot');plot.scrollLeft=plot.scrollWidth*.575-plot.clientWidth/2;</script></body></html>
+<script>const plot=document.querySelector('.plot');plot.scrollLeft=plot.scrollWidth*.575-plot.clientWidth/2;</script><script>(()=>{
+ const el=id=>document.getElementById('sq-'+id), chart=el('plot'),risk=el('risk');
+ const fmt=new Intl.NumberFormat('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function draw(){
+  const v=Number(risk.value), speed=24/v, ratio=speed/0.8;
+  el('score').textContent='SQ '+fmt.format(ratio);
+  el('vol').textContent=v+' %';
+  el('speed').textContent=fmt.format(speed);
+  risk.setAttribute('aria-valuetext',v+' prosent');
+  el('reading').textContent=v===30?'Fjordvik og indeksen har lik trendavkastning per enhet risiko.':'Fjordvik har '+Math.round(Math.abs(100*(ratio-1)))+' % '+(v<30?'høyere':'lavere')+' trendavkastning per enhet risiko enn indeksen.';
+  const w=Math.max(260,Math.round(chart.getBoundingClientRect().width)), h=Math.round(Math.min(244,Math.max(163,w*.33))), pad=w<460?24:32;
+  const x=t=>pad+(t+60)/160*(w-2*pad);
+  const y=(t,m,s)=>h-(h-40)*15/s*Math.exp(-.5*((t-m)/s)**2);
+  const a=t=>y(t,24,v), b=t=>y(t,12,15);
+  const line=(fn,l,r)=>Array.from({length:Math.round((r-l)*2)+1},(_,i)=>x(l+i/2).toFixed(2)+','+fn(l+i/2).toFixed(2));
+  const points=line(a,-60,100),base=line(b,-60,100);
+  const fill=line(a,0,100).map((pt,i)=>a(i/2)<b(i/2)?pt:base[120+i]).concat(base.slice(120).reverse());
+  chart.setAttribute('viewBox','0 0 '+w+' '+(h+56));
+  const ticks=w<470?[-40,0,40,80]:[-60,-40,-20,0,20,40,60,80,100];
+  const tx=w-pad-2,ty=44,dx=x(42),dy=(a(42)+b(42))/2;
+  chart.innerHTML=`<g text-anchor="middle">${ticks.map(t=>`<path d="M${x(t)} 26V${h}" stroke="${t?'#e6ecea':'#91a5ae'}" stroke-dasharray="${t?'0':'4 4'}"/><text x="${x(t)}" y="${h+19}">${t} %</text>`).join('')}</g>
+  <text x="0" y="18">Sannsynlighetstetthet</text>
+  <path d="M${pad} ${h}H${w-pad}" stroke="#9eb0b8"/>
+  <polygon points="${fill.join(' ')}" fill="#96e2bf"/>
+  <g fill="none" stroke-width="2.6" stroke-linejoin="round"><polyline points="${base.join(' ')}" stroke="var(--bench)"/><polyline points="${points.join(' ')}" stroke="var(--stock)"/></g>
+  <g fill="#086852"><text font-weight="bold" text-anchor="end" x="${tx}" y="${ty}">Indrefileten</text><path d="M${tx-30} ${ty+8}L${tx-30} ${ty+20}L${dx} ${dy}" stroke="#086852" stroke-width="1.4" fill="none"/><circle cx="${dx}" cy="${dy}" r="3.2"/></g>
+  <text x="${w/2}" y="${h+45}" text-anchor="middle">Årlig avkastning</text>`;
+ }
+ risk.addEventListener('input',draw);
+ el('reset').addEventListener('click',()=>{risk.value=20;draw()});
+ draw();
+ new ResizeObserver(draw).observe(chart);
+})();</script></body></html>
