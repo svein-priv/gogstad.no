@@ -78,7 +78,7 @@ td small{font-size:11px;font-weight:500;margin-left:8px;white-space:nowrap}
 details{padding:20px 27px;margin-bottom:6px}
 summary{cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:600}
 details p{font-size:14px;color:#425764;margin:15px 0 0}
-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:24px 0 36px;font-size:12px;color:#536873}
+footer{padding:24px 0 36px}
 
 @media(max-width:900px){main,.header-inner,footer{width:calc(100% - 48px)}.lower{gap:16px}.lower section,.history-card{padding:22px 20px}.metrics>div{padding:14px 16px}.hero{padding:18px 24px}article{padding:24px}}
 @media(max-width:720px){main,.header-inner,footer{width:calc(100% - 32px)}.hero{margin:16px 0;padding:16px 15px;gap:15px}.selection h1{width:100%;font-size:clamp(30px,7.8vw,42px)}nav{margin:0}article{padding:18px 15px}.summary{padding-bottom:17px;margin-bottom:16px}#value{font-size:29px}.metrics{gap:8px;margin-bottom:22px}.metrics>div{padding:11px 10px;border-radius:10px}.metrics small{font-size:11px}.metrics strong{font-size:clamp(17px,4.35vw,30px)}#chart{height:250px}.legend{gap:12px;margin-top:12px}.legend small{width:100%;margin-left:0}.lower{grid-template-columns:1fr;gap:16px;margin:16px 0}.lower section,.history-card{padding:21px 18px}h2{margin-bottom:18px}td small{display:none}details{padding:17px 18px}footer{padding:20px 0 27px}}
@@ -89,21 +89,17 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 .selection h1.wordmark{display:flex;align-items:center;gap:clamp(14px,2vw,23px);font-size:inherit;width:auto;line-height:1}
 .wordmark-name{font:400 clamp(26px,3vw,34px)/1.1 Arial,Helvetica,sans-serif;color:var(--navy)}
 .wordmark-subtitle{padding:6px 0 6px clamp(14px,2vw,23px);border-left:2px solid var(--green);font:700 clamp(11px,1.26vw,13px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--green)}
-footer{display:grid;grid-template-columns:minmax(0,2fr) minmax(285px,1fr);gap:24px 44px;align-items:start;color:#425764;font-size:14px;line-height:1.55}
+footer{color:#425764;font-size:14px;line-height:1.55}
 footer h2,.method h3{font:600 16px/1.35 Arial,Helvetica,sans-serif;color:var(--ink);letter-spacing:0;margin:0}
 footer p,.method p{max-width:none;margin:7px 0 0;text-wrap:pretty}
-.credit{display:flex;align-items:flex-start;gap:14px;border-left:1px solid #cbd9d4;padding-left:26px}
-.credit img{flex:none;border-radius:9px;background:var(--navy);padding:4px}
-.credit a,.method a{color:#086852;font-weight:600;text-decoration:none;text-underline-offset:3px}
-.credit a{display:inline-block;white-space:nowrap;font:600 16px/1.35 Arial,Helvetica,sans-serif}
-.credit p{margin-top:4px}
-.credit a:is(:hover,:focus-visible),.method a:is(:hover,:focus-visible){text-decoration:underline}
+.method a{color:#086852;font-weight:600;text-decoration:none;text-underline-offset:3px}
+.method a:is(:hover,:focus-visible){text-decoration:underline}
 .method summary{font-size:17px}
 .method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:17px}
 .method-grid section{border-top:1px solid var(--line);padding-top:17px}
 .method p{line-height:1.65}
-@media(max-width:840px){.method-grid,footer{grid-template-columns:1fr;gap:17px}.credit{border:0;border-top:1px solid var(--line);padding:18px 0 0}}
-@media(max-width:370px){.credit{gap:10px}.credit img{width:38px;height:38px}.credit a{font-size:15px}}
+@media(max-width:840px){.method-grid{grid-template-columns:1fr;gap:17px}}
+
 #value,.metrics strong,#stocks,#history,#tip{font-variant-numeric:tabular-nums}
 @media(max-width:800px){
  .selection h1.wordmark{flex-direction:column;align-items:flex-start;gap:7px}
@@ -151,7 +147,7 @@ footer p,.method p{max-width:none;margin:7px 0 0;text-wrap:pretty}
 <section><h3>Hva betyr aksjeandelen øverst?</h3>
 <p>Gogstadporteføljen er alltid fullt investert. Aksjeandelen øverst beregnes separat av <a href="alphamodell.html#markedssentiment">modellen for markedstiming</a>. Pilen viser et foreløpig signal. Et nytt nivå må normalt holde i tre børsdager på rad. Ved et utslag på fem poeng eller mer inn i et nytt intervall kan andelen endres med én gang.</p></section>
 </div></details>
-</main><footer><section aria-labelledby="risiko"><h2 id="risiko">Viktig informasjon</h2><p>Aksjeutvalget og markedssignalene vises kun til informasjon. De er ikke ment som personlige investeringsråd eller som en oppfordring til å kjøpe, selge eller beholde aksjer.</p><p>Tidligere resultater gir ingen garanti for fremtidig avkastning. Du kan tape hele eller deler av beløpet du investerer. Gjør alltid dine egne vurderinger.</p></section><div class="credit"><img width="48" height="48" src="skip.png" alt=""><div><a href="svein-gogstad.html">Svein Alexander Gogstad</a><p>Utvikler av algoritmene som velger aksjene i Gogstadporteføljen.</p></div></div></footer>
+</main><footer><section aria-labelledby="risiko"><h2 id="risiko">Viktig informasjon</h2><p>Aksjeutvalget og markedssignalene vises kun til informasjon. De er ikke ment som personlige investeringsråd eller som en oppfordring til å kjøpe, selge eller beholde aksjer.</p><p>Tidligere resultater gir ingen garanti for fremtidig avkastning. Du kan tape hele eller deler av beløpet du investerer. Gjør alltid dine egne vurderinger.</p></section></footer>
 <script>
 const API='https://c--56bc9b4a-8a23-43fa-8edb-5598555706cb-prod.lovable.cloud/functions/v1/gogstad-public?model=qualitative',names={"AKRBP":"Aker BP","ATEA":"Atea","BAKKA":"P/F Bakkafrost","BWLPG":"BW LPG","DNB":"DNB Bank","DOFG":"DOF Group","ELK":"Elkem","EPR":"Europris","EQNR":"Equinor","FRO":"Frontline","GJF":"Gjensidige Forsikring","HAUTO":"Höegh Autoliners","HEX":"Hexagon Composites","KIT":"Kitron","LSG":"Lerøy Seafood Group","MING":"SpareBank 1 SMN","MPCC":"MPC Container Ships","NHY":"Norsk Hydro","NOD":"Nordic Semiconductor","NONG":"SpareBank 1 Nord-Norge","PROT":"Protector Forsikring","SALM":"SalMar","SMOP":"Smartoptics Group","SPOL":"SpareBank 1 Østlandet","STB":"Storebrand","SUBC":"Subsea 7","TGS":"TGS","VAR":"Vår Energi","VEI":"Veidekke","WAWI":"Wallenius Wilhelmsen","YAR":"Yara International"},$=id=>document.getElementById(id),fmt=(v,n=2)=>(v>0?'+':'')+v.toFixed(n).replace('.',',').replace('-','−'),color=v=>v<0?'down':'up',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=t=>esc(names[t]||t),date=(d,y=false)=>new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:y?'numeric':undefined})
 let sel=$('month'),chart=$('chart')
