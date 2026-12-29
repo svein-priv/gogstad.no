@@ -24,8 +24,50 @@
 #sq details p{font-size:14px}
 @media(max-width:930px){#sq .sq-grid{grid-template-columns:1fr;gap:16px}}
 @media(max-width:520px){#sq .sq-demo{padding:14px}#sq figcaption{font-size:13px;gap:4px 14px}#sq .sq-demo table{font-size:13px}}
+
+#markedssentiment{--z0:#b54843;--z1:#be742c;--z2:#a59450;--z3:#229575;--z4:#07614e;scroll-margin-top:18px}
+.mt-top,.mt-score,.mt-signal,.mt-item label,.mt-range{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mt-top{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.mt-top button{font:600 14px Arial,sans-serif;color:#086852;background:none;border:0;cursor:pointer;padding:8px 0}
+.mt-top button:hover{text-decoration:underline}
+.model .mt-note{font-size:14px;color:#486170;margin:6px 0 18px}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:0 0 28px}
+.mt-item{padding:11px 0;border-bottom:1px solid var(--line)}
+.mt-item:last-child{border:0}
+.mt-item label{font:600 16px/1.4 Arial,sans-serif}
+.mt-item label span{font-size:13px;font-weight:400;color:#486170;white-space:nowrap}
+.mt-range{font-size:14px;margin-top:5px;font-variant-numeric:tabular-nums}
+.mt-range input{margin:0;flex:1;min-width:0;height:25px;accent-color:var(--green);cursor:pointer}
+.mt-range output{font-weight:600;width:3ch;text-align:right}
+.mt-range span{color:#086852;text-align:right;width:11ch}
+.mt-result{border-radius:16px;background:#071e30;color:white;padding:24px;font:15px/1.5 Arial,sans-serif}
+.mt-score{flex-wrap:wrap;color:#c4dbe5}
+.mt-score small{color:inherit;margin:0}
+.mt-score strong{color:white;font-size:36px;font-weight:500}
+.mt-score b{font-size:17px;color:white}
+.mt-track{height:10px;border-radius:6px;margin:20px 0 6px;position:relative;background:linear-gradient(to right,var(--z0) 30%,var(--z1) 30% 45%,var(--z2) 45% 65%,var(--z3) 65% 80%,var(--z4) 80%)}
+#mt-pointer{position:absolute;top:50%;transform:translate(-50%,-50%);width:17px;height:17px;border-radius:50%;border:3px solid white;background:var(--navy);box-shadow:0 0 0 1px #071e3050}
+.mt-axis{position:relative;height:30px;font-size:12px;color:#c4dbe5}
+.mt-axis span{position:absolute;transform:translateX(-50%)}
+.mt-signal{padding:12px 0;border-block:1px solid #385163}
+.mt-signal b{font-size:24px;white-space:nowrap}
+.mt-result p{font-size:14px;line-height:1.45;color:#d4e3ea}
+.mt-days,.mt-levels{display:grid;gap:8px;text-align:center}
+.mt-days{margin-top:14px;grid-template-columns:repeat(3,1fr)}
+.mt-days div{background:#163448;border-radius:9px;color:#c4dbe5;padding:9px 0;font-size:13px}
+.mt-days b{display:block;font-size:21px;color:white}
+.mt-days .changed b{color:#7ce7bf}
+.mt-levels{grid-template-columns:repeat(5,1fr);margin:18px 0}
+.mt-levels div{border:1px solid var(--line);border-top:5px solid var(--zone);padding:13px 4px;background:#f5f8f7;border-radius:10px}
+.mt-levels .active{background:white;box-shadow:inset 0 0 0 2px var(--zone)}
+.mt-levels small{margin:0}
+.mt-levels b{font-size:13px;display:block;margin-block:4px}
+.mt-levels strong{font:400 25px Arial,sans-serif}
+@media(max-width:900px){.mt-grid{grid-template-columns:1fr;gap:10px}.mt-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.mt-item:last-child{grid-column:1/-1}}
+@media(max-width:720px){.mt-levels div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-left:5px solid var(--zone);padding:6px 10px}.mt-levels{grid-template-columns:1fr}.mt-levels b,.mt-levels small{font-size:12px}.mt-levels strong{font-size:18px}.mt-controls{display:block}.mt-result{padding:18px}.mt-item{padding:6px 0}.mt-item label{font-size:14px}.mt-grid{gap:6px}.mt-levels small{width:30%;text-align:left}.mt-levels strong{width:22%;text-align:right}}
+@media(max-width:410px){.mt-levels b{font-size:11px}.mt-levels small{font-size:11px}.mt-score b{font-size:14px}.mt-top h3{font-size:19px}.mt-result{padding:15px}.mt-levels div{padding-inline:6px}}
 </style></head><body><header class="mast"><div class="mast-top"><div class="mast-row"><a class="brand" href="./" aria-label="Tilbake til Gogstadporteføljen"><img src="skip.png" width="46" height="46" alt="">Gogstadporteføljen</a><nav aria-label="Hovedmeny"><a href="markedskommentarer.html"><span class="long">Markedskommentarer</span><span class="compact">Kommentarer</span></a><a href="alphamodell.html" aria-current="page">Alphamodellen</a><a href="svein-gogstad.html">Om meg</a></nav></div></div></header><script src="banner.js" defer></script><main class="model"><div class="panel"><h1>Gogstad Alphamodell</h1>
-<p class="lead">Hvorfor kan en aksje være verdt å beholde, men mindre aktuell å kjøpe?<br>Gogstad Alphamodell vurderer både styrken i trenden og tidspunktet for et nytt kjøp.</p>
+<p class="lead">Hvorfor kan en aksje være verdt å beholde, men mindre aktuell å kjøpe?<br>Gogstad Alphamodell vurderer både styrken i trenden og tidspunktet for et nytt kjøp.</p><p><a href="#sq">SQ (Speed Quality)</a> · <a href="#markedssentiment">Markedssentiment og aksjeandel</a></p>
 </div><section class="panel"><h2>Fjordvik ASA</h2><small>Fiktiv aksje · 120 børsdager</small>
 <p>Ved A og B er kursen nesten den samme. Følg de stiplede linjene ned til MACD. Ved A ligger den blå linjen over den oransje. Ved B har den akkurat krysset under.</p>
 <p class="hint">Sveip sidelengs i grafen for å se hele perioden.</p>
@@ -46,22 +88,56 @@
 <small>Fiktivt eksempel. Kurvene er sentrert rundt trendavkastningen, og bredden viser hvor mye avkastningen svinger.</small>
 </figure>
 <div class="sq-demo">
-<div class="sq-pair"><span>Fjordvik mot OSEBX</span><output id="sq-score" for="sq-return">SQ 1,50</output></div>
+<div class="sq-pair"><span>Fjordvik mot OSEBX</span><output id="sq-score" for="sq-return sq-risk">SQ 1,50</output></div>
 <p id="sq-reading"></p>
 <table aria-label="Årlige tall i eksemplet"><thead><tr><th>Årlige tall</th><th>Fjordvik</th><th>OSEBX</th></tr></thead>
 <tbody><tr><td>Trendavkastning</td><td id="sq-annual">24 %</td><td>12 %</td></tr>
 <tr><td>Volatilitet</td><td id="sq-vol">20 %</td><td>15 %</td></tr>
 <tr><td>Avkastning / risiko</td><td id="sq-speed">1,20</td><td>0,80</td></tr></tbody></table>
-<label for="sq-return" class="sq-pair">Endre aksjens trendavkastning</label>
+<label for="sq-return" class="sq-pair">Trendavkastning <span id="sq-rval">24 %</span></label>
 <input type="range" id="sq-return" min="16" max="40" value="24" step="1">
 <div class="sq-ends"><span>16 %</span><span>40 %</span></div>
+<label for="sq-risk" class="sq-pair" style="margin-top:16px">Volatilitet <span id="sq-vval">20 %</span></label>
+<input type="range" id="sq-risk" min="12" max="32" value="20" step="1">
+<div class="sq-ends"><span>12 %</span><span>32 %</span></div>
 <button type="button" id="sq-reset">Tilbakestill eksemplet</button>
 </div></div>
-<p><strong>Det grønne feltet er «indrefileten».</strong> Det viser forskjellen der aksjens røde kurve ligger over indeksens blå kurve ved positiv avkastning. Dra skyveknappen mot høyre. Når trendavkastningen øker fra 24 % til 32 %, flytter den røde kurven seg mot høyre og SQ stiger fra 1,50 til 2,00. Aksjens volatilitet er hele tiden 20 %, og tallene for OSEBX står fast.</p>
+<p><strong>Det grønne feltet er «indrefileten».</strong> Det viser forskjellen der aksjens røde kurve ligger over indeksens blå kurve ved positiv avkastning. Når aksjens trendavkastning øker, flyttes den røde kurven mot høyre. Når volatiliteten faller, blir kurven smalere og høyere.</p>
+<p><strong>To veier til høyere SQ.</strong> Start med 24 % trendavkastning og 20 % volatilitet. Da er SQ 1,50. Øker du avkastningen til 32 %, stiger SQ til 2,00. Tilbakestill og senk i stedet volatiliteten til 15 %. Da får du samme SQ på 2,00 med uendret avkastning. OSEBX ligger fast i begge eksemplene.</p>
 <details><summary>Hvordan beregnes SQ?</summary>
 <p>Vi deler først årlig trendavkastning på årlig volatilitet for både aksjen og indeksen. Deretter deler vi aksjens resultat på indeksens. Med startverdiene i eksemplet blir det (24 / 20) / (12 / 15) = 1,50.</p>
 <p>SQ over 1 betyr at aksjen har hatt høyere trendavkastning per enhet risiko enn indeksen. Arealet mellom kurvene inngår ikke i beregningen. I modellen beregnes trendavkastningen fra en rett linje tilpasset sluttkursene, mens volatiliteten bygger på daglige kursendringer i prosent. SQ beregnes bare når indeksens trendavkastning delt på volatilitet er større enn 0,01 og datagrunnlaget er tilstrekkelig.</p>
 </details>
+</section>
+<section class="panel" id="markedssentiment">
+<h2>Markedssentiment og aksjeandel</h2>
+<p>Hvor stor del av kapitalen skal stå i aksjer når markedet snur? Modellen i toppfeltet veier fem signaler sammen til en score fra 0 til 100. Scoren gir et forslag til aksjeandel. Før andelen endres, må signalet bekreftes.</p>
+<p>Markedsmålingen vises separat. Avkastningen i Gogstadporteføljen beregnes med fem like store aksjeposisjoner ved månedens start, uten å justere for aksjeandelen i toppfeltet.</p>
+<div class="mt-top"><h3>Prøv et eksempel</h3><button id="mt-reset" type="button">Tilbakestill</button></div>
+<p class="mt-note">Dra i skyveknappene for å endre delpoengene. Tallene er et regneeksempel og påvirker ikke markedstallene øverst på siden.</p>
+<div class="mt-grid">
+<div class="mt-controls">
+<div class="mt-item"><label for="mt-0">Markedsbredde <span>Vekt 30 %</span></label><div class="mt-range"><input type="range" id="mt-0" min="0" max="100" value="70" data-weight="30"><output for="mt-0">70</output><span id="mt-p0"></span></div></div>
+<div class="mt-item"><label for="mt-1">Trenden på Oslo Børs <span>Vekt 25 %</span></label><div class="mt-range"><input type="range" id="mt-1" min="0" max="100" value="80" data-weight="25"><output for="mt-1">80</output><span id="mt-p1"></span></div></div>
+<div class="mt-item"><label for="mt-2">Frykt og grådighet <span>Vekt 20 %</span></label><div class="mt-range"><input type="range" id="mt-2" min="0" max="100" value="50" data-weight="20"><output for="mt-2">50</output><span id="mt-p2"></span></div></div>
+<div class="mt-item"><label for="mt-3">Markedsrisiko <span>Vekt 15 %</span></label><div class="mt-range"><input type="range" id="mt-3" min="0" max="100" value="70" data-weight="15"><output for="mt-3">70</output><span id="mt-p3"></span></div></div>
+<div class="mt-item"><label for="mt-4">Tegn til vending <span>Vekt 10 %</span></label><div class="mt-range"><input type="range" id="mt-4" min="0" max="100" value="55" data-weight="10"><output for="mt-4">55</output><span id="mt-p4"></span></div></div>
+</div>
+<div class="mt-result">
+<div class="mt-score"><div><small>Markedstiming</small><strong id="mt-score"></strong> / 100</div><b id="mt-regime"></b></div>
+<div class="mt-track" aria-hidden="true"><i id="mt-pointer"></i></div>
+<div class="mt-axis" aria-hidden="true"><span style="left:0%">0</span><span style="left:30%">30</span><span style="left:45%">45</span><span style="left:65%">65</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+<div class="mt-signal">Signal for aksjeandel <b id="mt-signal"></b></div>
+<p>Vi starter med 75 % i aksjer. Her ser du hva som skjer hvis scoren er den samme i tre børsdager.</p>
+<div class="mt-days"><div>Dag 1<b id="mt-day1"></b></div><div>Dag 2<b id="mt-day2"></b></div><div>Dag 3<b id="mt-day3"></b></div></div>
+<p id="mt-explain" aria-live="polite"></p>
+</div></div>
+<h3>Fra score til aksjeandel</h3>
+<div class="mt-levels"><div id="mt-level0" style="--zone:var(--z0)"><small>Under 30</small><b>RISK OFF</b><strong>40 %</strong></div><div id="mt-level1" style="--zone:var(--z1)"><small>30 til under 45</small><b>DEFENSIVE</b><strong>60 %</strong></div><div id="mt-level2" style="--zone:var(--z2)"><small>45 til under 65</small><b>NEUTRAL</b><strong>75 %</strong></div><div id="mt-level3" style="--zone:var(--z3)"><small>65 til under 80</small><b>RISK ON</b><strong>90 %</strong></div><div id="mt-level4" style="--zone:var(--z4)"><small>80 til 100</small><b>STRONG RISK ON</b><strong>100 %</strong></div></div>
+<p><strong>Når endres aksjeandelen?</strong> Normalt må scoren ligge i samme nye intervall i tre børsdager på rad. Passerer den grensen med fem poeng eller mer oppover eller mer enn fem poeng nedover, bekreftes signalet med én gang. Fra 75 % gir for eksempel en score på 67 et signal om 90 %. Ved 70 skjer endringen allerede første dag.</p>
+<details><summary>Hva inngår i de fem signalene?</summary><p><strong>Markedsbredde (30 %).</strong> Hvor mange aksjer deltar i oppgangen? Breddemålet ser blant annet på andelen aksjer over 50 og 200 dagers glidende snitt. Utviklingen over 5 og 20 børsdager kan justere delscoren med inntil 10 poeng i begge retninger.</p><p><strong>Trenden på Oslo Børs (25 %).</strong> Hvor ligger OSEBX i forhold til 50 og 200 dagers glidende snitt? Modellen ser også på retningen til 50-dagerssnittet og avkastningen de siste 20 og 60 børsdagene.</p><p><strong>Frykt og grådighet (20 %).</strong> Fear & Greed brukes som en motvekt. Stor frykt gir flere poeng, mens sterk optimisme gir færre. En råverdi på 20 gir for eksempel 90 poeng. Målingen kan være høyst fem kalenderdager gammel.</p><p><strong>Markedsrisiko (15 %).</strong> Lavere risiko gir flere poeng. Her inngår nivået på volatilitetsindeksen VIX og endringen over fem handelsdager, svingningene i OSEBX over 20 dager og fallet fra høyeste sluttkurs de siste 60 dagene.</p><p><strong>Tegn til vending (10 %).</strong> Er markedet i ferd med å stabilisere seg? Modellen ser etter mindre frykt, bedre bredde, kurser som tar seg opp og avtakende svingninger.</p>
+<p>Hver delscore går fra 0 til 100. Med startverdiene gir markedsbredden 70 × 0,30 = 21 poeng. Summen av alle bidragene er 67 poeng. Hvis en delscore mangler, fordeles vekten forholdsmessig på de tilgjengelige signalene.</p></details>
+<details><summary>Hva betyr pilen i toppfeltet?</summary><p>Pilen viser om markedsscoren er på vei opp eller ned. Vi sammenligner dagens score med scoren for 5 og 20 børsdager siden og tar gjennomsnittet av endringene som er tilgjengelige. En økning på minst 3 poeng gir <strong>Improving</strong>. Et fall på minst 3 poeng gir <strong>Deteriorating</strong>. Mindre endringer gir <strong>Stable</strong>.</p><p>En stigende pil kan derfor vises selv om aksjeandelen står stille. Sirkelen viser sist bekreftede andel.</p></details>
 </section>
 <section class="panel"><h2>Slik velges de fem aksjene</h2>
 <ol><li><strong>Ranger aksjene.</strong> Lang og kort trend gir til sammen inntil 40 poeng, MACD 30, RSI 15, <span class="factor">SQ (Speed Quality) 10</span> og <span class="factor">TQ (Timing Quality) 5</span>.</li>
@@ -73,25 +149,29 @@
 <details><summary>Hva kan sperre et nytt kjøp?</summary><p>Et ferskt salgskryss i MACD, negativ eller manglende SQ, ukjent trend eller kanal, manglende bekreftelse på brudd ut av en fallende trend eller en justert inngangsscore under 45. Inngangsscoren er en egen kontroll som kommer i tillegg til grunnscoren.</p></details>
 </section></main><footer><p>Eksemplet forklarer hvordan Gogstad Alphamodell virker. Det er ingen investeringsanbefaling.</p></footer>
 <script>const plot=document.querySelector('.plot');plot.scrollLeft=plot.scrollWidth*.575-plot.clientWidth/2;</script><script>(()=>{
- const el=id=>document.getElementById('sq-'+id), chart=el('plot'),trendReturn=el('return');
+ const el=id=>document.getElementById('sq-'+id), chart=el('plot'),trendReturn=el('return'),risk=el('risk');
  const fmt=new Intl.NumberFormat('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});
  function draw(){
-  const v=Number(trendReturn.value), speed=v/20, ratio=speed/(12/15);
+  const v=Number(trendReturn.value), vol=Number(risk.value), speed=v/vol, ratio=speed/(12/15);
   el('score').textContent='SQ '+fmt.format(ratio);
-  el('annual').textContent=v+' %';
+  el('annual').textContent=el('rval').textContent=v+' %';
+  el('vol').textContent=el('vval').textContent=vol+' %';
+  risk.setAttribute('aria-valuetext',vol+' prosent');
   el('speed').textContent=fmt.format(speed);
   trendReturn.setAttribute('aria-valuetext',v+' prosent');
-  el('reading').textContent=v===16?'Fjordvik og indeksen har lik trendavkastning per enhet risiko.':'Fjordvik har '+((v-16)*6.25).toLocaleString('nb-NO')+' % høyere trendavkastning per enhet risiko enn indeksen.';
+  el('reading').textContent=5*v===4*vol?'Fjordvik og indeksen har lik trendavkastning per enhet risiko.':'Fjordvik har '+fmt.format(Math.abs(ratio-1)*100)+' % '+(ratio>1?'høyere':'lavere')+' trendavkastning per enhet risiko enn indeksen.';
   const w=Math.max(260,Math.round(chart.getBoundingClientRect().width)), h=Math.round(Math.min(244,Math.max(163,w*.33))), pad=w<460?24:32;
   const x=t=>pad+(t+60)/160*(w-2*pad);
-  const y=(t,m,s)=>h-(h-40)*15/s*Math.exp(-.5*((t-m)/s)**2);
-  const a=t=>y(t,v,20), b=t=>y(t,12,15);
+  const y=(t,m,s)=>h-(h-44)*12/s*Math.exp(-.5*((t-m)/s)**2);
+  const a=t=>y(t,v,vol), b=t=>y(t,12,15);
   const line=(fn,l,r)=>Array.from({length:Math.round((r-l)*2)+1},(_,i)=>x(l+i/2).toFixed(2)+','+fn(l+i/2).toFixed(2));
   const points=line(a,-60,100),base=line(b,-60,100);
   const fill=line(a,0,100).map((pt,i)=>a(i/2)<b(i/2)?pt:base[120+i]).concat(base.slice(120).reverse());
   chart.setAttribute('viewBox','0 0 '+w+' '+(h+56));
   const ticks=w<470?[-40,0,40,80]:[-60,-40,-20,0,20,40,60,80,100];
-  const tx=w-pad-2,ty=44,dx=x(42),dy=(a(42)+b(42))/2;
+  let best=0;
+  for(let t=0;t<=100;t+=.5)if(b(t)-a(t)>b(best)-a(best))best=t;
+  const tx=w-pad-2,ty=w<460?32:40,dx=x(best),dy=(a(best)+b(best))/2;
   chart.innerHTML=`<g text-anchor="middle">${ticks.map(t=>`<path d="M${x(t)} 26V${h}" stroke="${t?'#e6ecea':'#91a5ae'}" stroke-dasharray="${t?'0':'4 4'}"/><text x="${x(t)}" y="${h+19}">${t} %</text>`).join('')}</g>
   <text x="0" y="18">Sannsynlighetstetthet</text>
   <path d="M${pad} ${h}H${w-pad}" stroke="#9eb0b8"/>
@@ -101,7 +181,41 @@
   <text x="${w/2}" y="${h+45}" text-anchor="middle">Årlig avkastning</text>`;
  }
  trendReturn.addEventListener('input',draw);
- el('reset').addEventListener('click',()=>{trendReturn.value=24;draw()});
+ risk.addEventListener('input',draw);
+ el('reset').addEventListener('click',()=>{trendReturn.value=24;risk.value=20;draw()});
  draw();
  new ResizeObserver(draw).observe(chart);
+})();</script><script>(()=>{
+ const get=id=>document.getElementById('mt-'+id);
+ const sliders=[0,1,2,3,4].map(get);
+ const fmt=new Intl.NumberFormat('nb-NO',{maximumFractionDigits:2});
+ function show(){
+  let total=0;
+  sliders.forEach((s,i)=>{
+   const contribution=s.valueAsNumber*Number(s.dataset.weight);
+   total+=contribution;
+   s.nextElementSibling.value=s.value;
+   get('p'+i).textContent=fmt.format(contribution/100)+' poeng';
+  });
+  const score=total/100,limits=[0,30,45,65,80,101];
+  const index=limits.findIndex(n=>score<n)-1;
+  const immediate=index>2?score>=limits[index]+5:score<limits[index+1]-5;
+  const active=get('level'+index);
+  const signal=active.querySelector('strong').textContent;
+  const regime=active.querySelector('b').textContent;
+  sliders.forEach((_,i)=>get('level'+i).classList.toggle('active',i===index));
+  get('score').textContent=fmt.format(score);
+  get('signal').textContent=signal;
+  get('regime').textContent=regime;
+  get('pointer').style.left=score+'%';
+  for(let day=1;day<=3;day++){
+   const changed=index!==2&&(immediate||day===3);
+   get('day'+day).textContent=changed?signal:'75 %';
+   get('day'+day).parentElement.classList.toggle('changed',changed);
+  }
+  get('explain').textContent='Med '+fmt.format(score)+' poeng '+(index===2?'forblir aksjeandelen 75 %.':immediate?'endres aksjeandelen til '+signal+' første dag. Scoren er langt nok inne i det nye intervallet.':'venter modellen på bekreftelse. Tredje dag endres aksjeandelen til '+signal+'.');
+ }
+ sliders.forEach(s=>s.addEventListener('input',show));
+ get('reset').addEventListener('click',()=>{sliders.forEach(s=>s.value=s.defaultValue);show()});
+ show();
 })();</script></body></html>
