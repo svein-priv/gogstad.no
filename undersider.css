@@ -33,7 +33,7 @@ small{display:block;margin-top:8px}
 .lead{font-size:17px;margin-top:16px}
 .links{gap:12px 22px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font:15px/1.5 Arial,sans-serif}
 .profile,.cards{display:grid;gap:20px;align-items:start}
-.profile{grid-template-columns:minmax(0,1fr);max-width:920px}.profile+footer{max-width:920px}.profile p{max-width:none}
+.profile{grid-template-columns:minmax(0,1fr)}.profile p{max-width:none}
 .profile h2,.reading h2{margin-top:26px}
 .press h2{margin:0}
 .press h3{margin-top:12px}
