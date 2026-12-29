@@ -84,40 +84,9 @@ footer span{font-weight:600;color:var(--ink)}
 @media(max-width:370px){main,.header-inner,footer{width:calc(100% - 22px)}.hero,article{padding:14px 11px}.metrics{gap:5px}.metrics>div{padding:9px 6px}.metrics strong{font-size:16px}.metrics small{font-size:10px}#chart{height:225px}#period{padding:8px 11px}.lower section,.history-card{padding:18px 13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Market summary uses the same gutters as the monthly portfolio. */
-header{--accent:#6fe3b5;--quiet:#abc3ce;--rule:#2b4759;font:14px/1.3 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
-.header-inner{display:grid;grid-template-columns:minmax(149px,24fr) minmax(228px,52fr) minmax(165px,24fr);padding:24px 0;gap:0;align-items:stretch}
-.market-label{font-size:clamp(13px,1.6vw,16px);line-height:21px;color:#cddee6}
-.sentiment,.timing,.exposure{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
-.sentiment{align-items:flex-start;padding-right:7px}
-#regime,.wordmark-name{font-family:Arial,Helvetica,sans-serif;font-size:clamp(27px,3.9vw,39px);line-height:1.1;letter-spacing:-.022em}
-#regime{font-weight:700;margin:3px 0}
-#regime.long{font-size:clamp(21px,2.6vw,32px)}
-#direction{display:flex;align-items:center;gap:8px;font-size:clamp(16px,2.1vw,20px);color:var(--accent)}
-#market-date{font-size:clamp(12px,1.5vw,15px);color:var(--quiet);margin-top:6px}
-.timing{padding-inline:clamp(16px,3vw,43px);border-inline:1px solid var(--rule)}
-.timing-title{display:flex;gap:4px;justify-content:space-between;align-items:baseline;white-space:nowrap;color:var(--quiet)}
-#timing-score{font-size:clamp(18px,2.4vw,23px);color:#fff;line-height:1}
-.timing-plot{position:relative;height:clamp(73px,9.2vw,100px);margin-top:3px}
-#timing-scale span{position:absolute;left:0;transform:translateY(-50%)}
-#timing-lines{position:absolute;inset:0 6px 0 28px;color:#6fe3b5}
-#timing-lines svg{display:block;overflow:visible}
-#timing-end,#timing-focus i{position:absolute;left:100%;transform:translate(-50%,-50%);width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #6fe3b52b}
-#timing-focus{position:absolute;inset-block:0;width:1px;background:var(--quiet);color:white}
-#timing-slider{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:crosshair;touch-action:pan-y}
-#timing-lines:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
-#timing-scale,#timing-months{font-size:clamp(11px,1.3vw,13px);color:var(--quiet)}
-#timing-months{display:flex;justify-content:space-between;margin-left:24px;line-height:18px}
-.exposure{align-items:center;text-align:center;padding-left:clamp(12px,2.3vw,30px);gap:6px}
-.meter{position:relative;width:clamp(88px,10.6vw,112px);aspect-ratio:1;margin:auto}
-.meter svg{display:block}
-.meter>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(12px,1.45vw,15px);color:#cddee6}
-.meter strong{font-size:clamp(25px,3.2vw,33px);line-height:1.1;letter-spacing:-.04em;color:white}
-.meter small{font:400 .66em Arial,Helvetica,sans-serif;color:white}
-#pending{font-size:clamp(12px,1.35vw,14px);color:var(--accent);line-height:1.2}
-#market-warning{color:#fbe2ae;text-align:center;font-size:13px;padding:0 16px 12px}
+
 .hero h1.wordmark{display:flex;align-items:center;gap:clamp(14px,2vw,23px);font-size:inherit;width:auto;line-height:1}
-.wordmark-name{font-weight:400;color:var(--navy)}
+.wordmark-name{font:400 clamp(26px,3vw,34px)/1.1 Arial,Helvetica,sans-serif;color:var(--navy)}
 .wordmark-subtitle{padding:6px 0 6px clamp(14px,2vw,23px);border-left:2px solid var(--green);font:700 clamp(11px,1.26vw,13px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--green)}
 footer{align-items:flex-start;gap:22px 40px}footer section{flex:1 1 560px;min-width:0;max-width:100%;color:#425764;font-size:14px;line-height:1.55}footer h2{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink);margin:0 0 9px}footer p{max-width:92ch;margin:0}footer p+p{margin-top:8px}footer span{display:flex;align-items:center;gap:12px;flex:0 1 380px;max-width:100%;text-wrap:balance}
 footer img{flex:none;width:48px;height:48px;background:var(--navy);border-radius:6px;object-fit:contain}
@@ -127,20 +96,7 @@ footer img{flex:none;width:48px;height:48px;background:var(--navy);border-radius
  .wordmark-subtitle{padding:0 0 0 10px}
 }
 @media(max-width:580px){.hero nav{width:100%}.hero select{min-width:0;flex:1}.hero button{flex:none}}
-@media(max-width:620px){
- .header-inner{grid-template-columns:1fr 1fr;row-gap:15px;padding:17px 0 15px}
- .sentiment{justify-content:center;gap:5px}
- .exposure{padding:0;gap:5px}
- .timing{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--rule);padding:12px 0 0}
- .timing-plot{height:65px}
- .market-label{font-size:13px;line-height:17px}
- #regime,.wordmark-name{font-size:clamp(26px,7.6vw,33px)}
- #direction{gap:6px}
- #market-date{margin-top:4px}
- .meter{width:82px}
- #pending{font-size:12px}
-}
-@media(max-width:370px){.market-label{font-size:12px}#direction{font-size:14px}#regime,.wordmark-name{font-size:25px}}
+
 .alpha-help{color:var(--green);font-size:15px;font-weight:600;text-decoration:none;text-underline-offset:4px}.alpha-help:hover,.alpha-help:focus-visible{color:var(--navy);text-decoration:underline}
 .site-links{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;font:600 15px/1.5 Arial,sans-serif}.site-links a{color:#086852;text-underline-offset:4px}.site-links a:hover{color:var(--navy)}
 .hero .editorial{flex:1 0 100%;min-width:0;display:grid;grid-template-columns: minmax(300px, .92fr) 1.4fr auto;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:17px;font:15px/1.35 Arial,Helvetica,sans-serif}
@@ -157,48 +113,9 @@ footer img{flex:none;width:48px;height:48px;background:var(--navy);border-radius
 .editorial a:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:6px}
 @media(max-width:1020px){.hero .editorial{grid-template-columns:1fr auto;gap:12px 20px}.editorial .story{grid-row:2;grid-column:1/-1;border:0;padding:14px 48px 0 0;border-top:1px solid var(--line)}}
 @media(max-width:580px){.hero .editorial{padding-top:14px;gap:12px;grid-template-columns:1fr}.editorial{position:relative}.editorial .archive{position:absolute;right:0;bottom:0;min-height:40px;padding:0 4px;gap:4px;border:0;font-size:13px}.editorial .archive span,.editorial .archive svg{display:none}.editorial .archive .short-label{display:inline;text-decoration:underline;text-underline-offset:3px}.editorial .story{padding-right:0}.editorial .story a{padding-right:50px;min-height:40px}.editorial .arrow{display:none}.editorial .archive:hover{background:transparent;color:var(--navy)}.editorial .monogram{width:42px;height:42px;font-size:15px}.editorial a{gap:10px}.editorial strong{font-size:17px}.editorial .kicker{font-size:10px;letter-spacing:.09em}.editorial .author-note{font-size:13px}.editorial .arrow{width:34px;height:34px}.editorial .story{padding-top:12px}}
-</style></head><body>
-<header>
-<div class="header-inner" aria-label="Markedssentiment på Oslo Børs" id="market">
-  <div class="sentiment">
-    <div class="market-label">Markedssentiment</div>
-    <strong id="regime"></strong>
-    <div id="direction"><svg width="21" height="18" viewBox="0 0 20 17" fill="none" aria-hidden="true"><path id="direction-path" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="trend"></span></div>
-    <time id="market-date"></time>
-  </div>
-  <div class="timing">
-    <div class="timing-title"><span class="market-label" id="timing-day">Markedstiming</span><span><b id="timing-score"></b> / 100</span></div>
-    <div class="timing-plot">
-      <div id="timing-scale"></div>
-      <div id="timing-lines">
-        <svg width="100%" height="100%" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="timing-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
-          <path id="timing-grid" stroke="#2a4858" fill="none" vector-effect="non-scaling-stroke"/>
-          <path id="timing-guide" stroke="#61828e" stroke-dasharray="3 4" fill="none" vector-effect="non-scaling-stroke"/>
-          <path id="timing-area" fill="url(#timing-fill)"/>
-          <path id="timing-curve" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <span id="timing-end"></span><span id="timing-focus" hidden><i></i></span>
-        <input type="range" id="timing-slider" min="0" aria-label="Markedstimingsscore de siste tolv månedene. Bruk piltastene for å se daglige verdier.">
-      </div>
-    </div>
-    <div id="timing-months" aria-hidden="true"></div>
-  </div>
-  <div class="exposure">
-    <div class="market-label" id="exposure-label">Modellens aksjeandel</div>
-    <div class="meter">
-      <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" fill="none" stroke-width="6">
-        <circle cx="50" cy="50" r="45" stroke="#2b4759"/>
-        <circle id="allocation-arc" cx="50" cy="50" r="45" stroke="var(--accent)" pathLength="100" transform="rotate(-90 50 50)" stroke-linecap="round"/>
-      </svg>
-      <div><strong><span id="allocation"></span><small> %</small></strong><span>i aksjer</span></div>
-    </div>
-    <span id="pending" hidden></span>
-  </div>
-</div>
-<div id="market-warning" role="status" hidden></div>
-</header>
-<main><div class="row hero"><h1 class="wordmark" aria-label="Gogstadporteføljen - månedsutvalg"><span class="wordmark-name">Gogstadporteføljen</span><span class="wordmark-subtitle">Månedsutvalg</span></h1><a class="alpha-help" href="alphamodell.html">Slik fungerer Gogstad Alphamodell ↗</a><nav id="month-nav" aria-label="Velg måned" hidden><button id="prev" aria-label="Forrige måned">‹</button><select id="month" aria-label="Måned"></select><button id="next" aria-label="Neste måned">›</button></nav><div class="editorial">
+</style><link rel="stylesheet" href="banner.css"></head><body>
+<header class="mast"><div class="mast-top"><div class="mast-row"><a class="brand" href="./" aria-label="Gogstadporteføljen"><img src="skip.png" width="46" height="46" alt="">Gogstadporteføljen</a><nav aria-label="Hovedmeny"><a href="markedskommentarer.html"><span class="long">Markedskommentarer</span><span class="compact">Kommentarer</span></a><a href="alphamodell.html">Alphamodellen</a><a href="svein-gogstad.html">Om meg</a></nav></div></div></header><script src="banner.js" defer></script>
+<main><div class="row hero"><h1 class="wordmark" aria-label="Gogstadporteføljen, månedsutvalg"><span class="wordmark-name">Månedsutvalg</span></h1><a class="alpha-help" href="alphamodell.html">Slik fungerer Gogstad Alphamodell ↗</a><nav id="month-nav" aria-label="Velg måned" hidden><button id="prev" aria-label="Forrige måned">‹</button><select id="month" aria-label="Måned"></select><button id="next" aria-label="Neste måned">›</button></nav><div class="editorial">
 <a href="svein-gogstad.html"><span class="monogram" aria-hidden="true">SAG</span><span><strong>Svein Alexander Gogstad</strong><span class="author-note">Fem aksjer hver måned, målt mot Oslo Børs.</span></span></a>
 <div class="story"><span class="kicker">Markedskommentar · 29. des. 2026</span><a href="oslo-bors-desember-2026.html"><strong>Subsea 7 sendte porteføljen forbi Oslo Børs</strong><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a></div>
 <a class="archive" aria-label="Arkiv med alle kommentarer" href="markedskommentarer.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg><span>Alle kommentarer</span><span class="short-label">Arkiv</span></a>
@@ -354,140 +271,6 @@ setInterval(refreshPortfolio,15*60*1000);
 document.addEventListener('visibilitychange',refreshPortfolio);
 window.addEventListener('online',refreshPortfolio);
 </script>
-<script>
-(() => {
-  const api = new URL(API);
-  api.search = '?view=market';
-  const saved = {"asOf":"2026-12-18","regime":"RISK ON","trend":"IMPROVING","exposure":75,"signal":90,"stale":false,"series":[["2025-12-18",69.2],["2025-12-19",70.49],["2025-12-22",69.67],["2025-12-23",70.1],["2025-12-29",74.13],["2025-12-30",75.59],["2026-01-02",75.01],["2026-01-05",73.07],["2026-01-06",74.79],["2026-01-07",70.75],["2026-01-08",71.7],["2026-01-09",72.68],["2026-01-12",71.48],["2026-01-13",70.82],["2026-01-14",71.3],["2026-01-15",70.8],["2026-01-16",71.79],["2026-01-19",64.83],["2026-01-20",63.09],["2026-01-21",65.49],["2026-01-22",66.43],["2026-01-23",67],["2026-01-26",65.18],["2026-01-27",66.1],["2026-01-28",64.06],["2026-01-29",61.63],["2026-01-30",62.74],["2026-02-02",64.11],["2026-02-03",66.72],["2026-02-04",67.68],["2026-02-05",70.34],["2026-02-06",71.92],["2026-02-09",73.88],["2026-02-10",74.64],["2026-02-11",73.27],["2026-02-12",75.54],["2026-02-13",71.39],["2026-02-16",75.95],["2026-02-17",72.98],["2026-02-18",78.75],["2026-02-19",78.32],["2026-02-20",81.2],["2026-02-23",78.62],["2026-02-24",80.49],["2026-02-25",78.31],["2026-02-26",76.95],["2026-02-27",78.39],["2026-03-02",79.1],["2026-03-03",74.05],["2026-03-04",76.98],["2026-03-05",75.13],["2026-03-06",71.23],["2026-03-09",73.19],["2026-03-10",74.31],["2026-03-11",74.1],["2026-03-12",74.73],["2026-03-13",77.22],["2026-03-16",78.63],["2026-03-17",79.97],["2026-03-18",79.6],["2026-03-19",76.77],["2026-03-20",71.74],["2026-03-23",69.71],["2026-03-24",68.51],["2026-03-25",71.19],["2026-03-26",72.53],["2026-03-27",67.73],["2026-03-30",71.25],["2026-03-31",78.03],["2026-04-01",79.64],["2026-04-07",81.21],["2026-04-08",82.04],["2026-04-09",83.63],["2026-04-10",81.91],["2026-04-13",78.76],["2026-04-14",77.51],["2026-04-15",70.27],["2026-04-16",66],["2026-04-17",57.45],["2026-04-20",56.56],["2026-04-21",56.38],["2026-04-22",55.78],["2026-04-23",55.63],["2026-04-24",55],["2026-04-27",54.87],["2026-04-28",56.31],["2026-04-29",58.3],["2026-04-30",60.96],["2026-05-04",61.93],["2026-05-05",60.38],["2026-05-06",57.81],["2026-05-07",55.04],["2026-05-08",51.53],["2026-05-11",52.11],["2026-05-12",52.36],["2026-05-13",51.8],["2026-05-15",55.21],["2026-05-18",60.71],["2026-05-19",64.44],["2026-05-20",64.72],["2026-05-21",65.9],["2026-05-22",65.67],["2026-05-26",66.31],["2026-05-27",60.86],["2026-05-28",59.62],["2026-05-29",57.25],["2026-06-01",55.81],["2026-06-02",52.92],["2026-06-03",52.26],["2026-06-04",51.32],["2026-06-05",53.07],["2026-06-08",53.83],["2026-06-09",55.01],["2026-06-10",54.52],["2026-06-11",57.49],["2026-06-12",60.16],["2026-06-15",56.05],["2026-06-16",53.73],["2026-06-17",54.43],["2026-06-18",51.68],["2026-06-19",53.66],["2026-06-22",55.19],["2026-06-23",53.74],["2026-06-24",54.98],["2026-06-25",54.51],["2026-06-26",51.51],["2026-06-29",52.1],["2026-06-30",53.51],["2026-07-01",53.17],["2026-07-02",59.87],["2026-07-03",60.47],["2026-07-06",58.78],["2026-07-07",59.77],["2026-07-08",61.08],["2026-07-09",56.44],["2026-07-10",55.84],["2026-07-13",60.42],["2026-07-14",63.03],["2026-07-15",62.64],["2026-07-16",59.63],["2026-07-17",58.52],["2026-07-20",56.56],["2026-07-21",59.52],["2026-07-22",63.27],["2026-07-23",66.17],["2026-07-24",65.83],["2026-07-27",65],["2026-07-28",63.58],["2026-07-29",63.53],["2026-07-30",65.52],["2026-07-31",68.34],["2026-08-03",70.15],["2026-08-04",66.16],["2026-08-05",63.17],["2026-08-06",65],["2026-08-07",64.91],["2026-08-10",64.51],["2026-08-11",67.14],["2026-08-12",68.21],["2026-08-13",69.76],["2026-08-14",71.72],["2026-08-17",73.14],["2026-08-18",72.15],["2026-08-19",69.67],["2026-08-20",69.61],["2026-08-21",70.89],["2026-08-24",70.31],["2026-08-25",71.71],["2026-08-26",73.26],["2026-08-27",70.52],["2026-08-28",71.04],["2026-08-31",71.7],["2026-09-01",69.88],["2026-09-02",68.59],["2026-09-03",68.42],["2026-09-04",68.1],["2026-09-07",65.78],["2026-09-08",69.3],["2026-09-09",69.03],["2026-09-10",66.33],["2026-09-11",66.57],["2026-09-14",64.1],["2026-09-15",64.57],["2026-09-16",66.55],["2026-09-17",72.25],["2026-09-18",66.85],["2026-09-21",65.69],["2026-09-22",64.31],["2026-09-23",64.69],["2026-09-24",60.65],["2026-09-25",60.39],["2026-09-28",61.88],["2026-09-29",59.13],["2026-09-30",59.15],["2026-10-01",55.77],["2026-10-02",55.36],["2026-10-05",55.01],["2026-10-06",53.86],["2026-10-07",52.32],["2026-10-08",53.03],["2026-10-09",55.13],["2026-10-12",55.63],["2026-10-13",59.45],["2026-10-14",62.65],["2026-10-15",60.38],["2026-10-16",62.54],["2026-10-19",63.97],["2026-10-20",62.24],["2026-10-21",67.91],["2026-10-22",62.13],["2026-10-23",61.64],["2026-10-26",67.26],["2026-10-27",68.38],["2026-10-28",67.85],["2026-10-29",73.25],["2026-10-30",72.26],["2026-11-02",66.07],["2026-11-03",63.7],["2026-11-04",64.38],["2026-11-05",60.28],["2026-11-06",54.19],["2026-11-09",61.11],["2026-11-10",60.51],["2026-11-11",63.46],["2026-11-12",64.83],["2026-11-13",66.8],["2026-11-16",63.67],["2026-11-17",61.64],["2026-11-18",53.91],["2026-11-19",57.6],["2026-11-20",48.83],["2026-11-23",51.53],["2026-11-24",50.21],["2026-11-25",48.2],["2026-11-26",51.09],["2026-11-27",56.88],["2026-11-30",58.75],["2026-12-01",64.13],["2026-12-02",67.42],["2026-12-03",68.64],["2026-12-04",69.55],["2026-12-07",71.82],["2026-12-08",72.48],["2026-12-09",75.09],["2026-12-10",71.75],["2026-12-11",61.83],["2026-12-14",51.71],["2026-12-15",56.24],["2026-12-16",55.33],["2026-12-17",59.23],["2026-12-18",65.66]]};
-  const directions = {
-    IMPROVING:['Improving','M1 14 7 8l3.3 3.3L18 3.6m-6 0h6v6','#6fe3b5'],
-    STABLE:['Stable','M1 8.5H18m-5-5 5 5-5 5','#c6dbe3'],
-    DETERIORATING:['Deteriorating','M1 3 7 9l3.3-3.3L18 13.4m-6 0h6v-6','#ffae97']
-  };
-  const day = new Intl.DateTimeFormat('nb-NO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  const month = new Intl.DateTimeFormat('nb-NO',{month:'short',timeZone:'UTC'});
-  const number = new Intl.NumberFormat('nb-NO',{minimumFractionDigits:1,maximumFractionDigits:1});
-  const pct = n => Number.isFinite(n) && n>=0 && n<=100;
-  const valid = d => d && ['STRONG RISK ON','RISK ON','NEUTRAL','DEFENSIVE','RISK OFF'].includes(d.regime)
-    && Object.hasOwn(directions,d.trend) && pct(d.signal) && pct(d.exposure)
-    && Array.isArray(d.series) && d.series.length>1 && d.series.length<=370
-    && d.series.at(-1)[0]===d.asOf && d.series.every(([date,v],i,a)=>
-      /^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) && pct(v) && (!i||date>a[i-1][0]));
-  const slider=$('timing-slider'), focus=$('timing-focus'), lines=$('timing-lines');
-  const key='gogstad-market-v1';
-  let current=saved, positions=[], heights=[], busy=false, checked=0;
-  try {
-    const cached=JSON.parse(localStorage.getItem(key));
-    if(valid(cached) && cached.asOf>saved.asOf && Date.parse(cached.asOf)<=Date.now())current=cached;
-  } catch {}
-  function inspect(index,active=true){
-    const [dateStr,score]=current.series[index];
-    const stamp=date(dateStr,true);
-    slider.value=String(index);
-    slider.setAttribute('aria-valuetext',stamp+', '+number.format(score)+' av 100');
-    focus.hidden=!active;
-    focus.style.left=positions[index]*100+'%';
-    focus.firstElementChild.style.top=heights[index]+'%';
-    $('timing-day').textContent=active?stamp:'Markedstiming';
-    $('timing-score').textContent=number.format(score);
-  }
-  function reset(){inspect(current.series.length-1,false)}
-  function draw(d){
-    const rows=d.series, first=Date.parse(rows[0][0]), end=Date.parse(d.asOf);
-    const values=rows.map(r=>r[1]);
-    const low=Math.max(0,Math.min(41,Math.floor(Math.min(...values)-4)));
-    const high=Math.min(100,Math.max(87,Math.ceil(Math.max(...values)+3)));
-    const y=v=>100*(high-v)/(high-low);
-    positions=rows.map(r=>(Date.parse(r[0])-first)/(end-first));
-    heights=values.map(y);
-    const scale=$('timing-scale');
-    scale.replaceChildren();
-    let grid='';
-    const marks=low===41 && high===87?[50,65,80]:[0.16,0.5,0.84].map(p=>Math.round((low+p*(high-low))/5)*5);
-    marks.forEach((v,i)=>{
-      const label=document.createElement('span');
-      label.textContent=v;
-      label.style.top=y(v)+'%';
-      scale.append(label);
-      const path='M0 '+y(v)+'H1000';
-      if(i===1)$('timing-guide').setAttribute('d',path);
-      else grid+=path;
-    });
-    $('timing-grid').setAttribute('d',grid);
-    const curve=positions.map((p,i)=>(i?'L':'M')+(1000*p).toFixed(2)+' '+heights[i].toFixed(2)).join('');
-    $('timing-curve').setAttribute('d',curve);
-    $('timing-area').setAttribute('d',curve+'V100H0Z');
-    $('timing-end').style.top=heights.at(-1)+'%';
-    $('timing-months').replaceChildren(...[0,1,2,3,4].map(i=>{
-      const stamp=new Date(first+(end-first)*i/4);
-      const el=document.createElement('span');
-      el.textContent=month.format(stamp)+(i===0||i===4?' '+String(stamp.getUTCFullYear()).slice(-2):'');
-      return el;
-    }));
-    slider.max=String(rows.length-1);
-    const [label,path,color]=directions[d.trend];
-    $('market').style.setProperty('--accent',d.regime==='RISK OFF'||d.regime==='DEFENSIVE'?'#ffbb91':d.regime==='NEUTRAL'?'#cfdeea':'#6fe3b5');
-    $('regime').textContent=d.regime;
-    $('regime').classList.toggle('long',d.regime.length>8);
-    $('trend').textContent=label;
-    $('direction').style.color=color;
-    $('direction-path').setAttribute('d',path);
-    $('market-date').dateTime=d.asOf;
-    $('market-date').textContent=day.format(end);
-    $('allocation').textContent=d.exposure;
-    $('allocation-arc').setAttribute('stroke-dasharray',d.exposure+' '+(100-d.exposure));
-    $('allocation-arc').style.visibility=d.exposure?'visible':'hidden';
-    const up=d.signal>d.exposure;
-    $('pending').textContent=d.signal===d.exposure?'':(up?'↗ Foreløpig signal ':'↘ Foreløpig signal ')+d.signal+' %';
-    $('pending').style.color=up?'#6fe3b5':'#ffb097';
-    reset();
-  }
-  function status(message){
-    $('market-warning').textContent=message;
-    $('market-warning').hidden=!message;
-    $('exposure-label').textContent=message?'Sist bekreftede aksjeandel':'Modellens aksjeandel';
-    $('pending').hidden=!!message||current.exposure===current.signal;
-  }
-  function pointAt(e){
-    const box=lines.getBoundingClientRect();
-    const f=Math.min(1,Math.max(0,(e.clientX-box.left)/box.width));
-    let i=positions.findIndex(p=>p>=f);
-    if(i<0)i=positions.length-1;
-    if(i>0&&f-positions[i-1]<positions[i]-f)i--;
-    inspect(i);
-  }
-  slider.addEventListener('input',()=>inspect(slider.valueAsNumber));
-  slider.addEventListener('pointermove',pointAt);
-  slider.addEventListener('pointerdown',pointAt);
-  slider.addEventListener('pointerleave',reset);
-  slider.addEventListener('pointercancel',reset);
-  slider.addEventListener('blur',reset);
-  slider.addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
-  async function refresh(){
-    if(busy||document.hidden||Date.now()-checked<60000)return;
-    busy=true;
-    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),12000);
-    try{
-      const response=await fetch(api,{signal:controller.signal,cache:'no-store',credentials:'omit'});
-      if(!response.ok)throw Error();
-      const d=await response.json();
-      if(!valid(d)||d.asOf<current.asOf||Date.parse(d.asOf)>Date.now())throw Error();
-      current=d;
-      draw(current);
-      status(d.stale?'Ny måling er ennå ikke klar. Viser siste bekreftede tall.':'');
-      try{localStorage.setItem(key,JSON.stringify(d))}catch{}
-      checked=Date.now();
-    }catch{
-      status('Kunne ikke oppdatere markedstallene. Viser siste lagrede måling.');
-    }finally{busy=false;clearTimeout(timer)}
-  }
-  draw(current);
-  status('Henter siste måling …');
-  refresh();
-  setInterval(refresh,15*60*1000);
-  document.addEventListener('visibilitychange',refresh);
-  window.addEventListener('online',refresh);
-})();
-</script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e5ea4fb0e6a7428ab69c37ac9e054999"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
