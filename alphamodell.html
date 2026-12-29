@@ -46,18 +46,18 @@
 <small>Fiktivt eksempel. Kurvene er sentrert rundt trendavkastningen, og bredden viser hvor mye avkastningen svinger.</small>
 </figure>
 <div class="sq-demo">
-<div class="sq-pair"><span>Fjordvik mot OSEBX</span><output id="sq-score" for="sq-risk">SQ 1,50</output></div>
+<div class="sq-pair"><span>Fjordvik mot OSEBX</span><output id="sq-score" for="sq-return">SQ 1,50</output></div>
 <p id="sq-reading"></p>
 <table aria-label="Årlige tall i eksemplet"><thead><tr><th>Årlige tall</th><th>Fjordvik</th><th>OSEBX</th></tr></thead>
-<tbody><tr><td>Trendavkastning</td><td>24 %</td><td>12 %</td></tr>
+<tbody><tr><td>Trendavkastning</td><td id="sq-annual">24 %</td><td>12 %</td></tr>
 <tr><td>Volatilitet</td><td id="sq-vol">20 %</td><td>15 %</td></tr>
 <tr><td>Avkastning / risiko</td><td id="sq-speed">1,20</td><td>0,80</td></tr></tbody></table>
-<label for="sq-risk" class="sq-pair">Endre aksjens volatilitet</label>
-<input type="range" id="sq-risk" min="15" max="40" value="20" step="1">
-<div class="sq-ends"><span>15 %</span><span>40 %</span></div>
+<label for="sq-return" class="sq-pair">Endre aksjens trendavkastning</label>
+<input type="range" id="sq-return" min="16" max="40" value="24" step="1">
+<div class="sq-ends"><span>16 %</span><span>40 %</span></div>
 <button type="button" id="sq-reset">Tilbakestill eksemplet</button>
 </div></div>
-<p><strong>Det grønne feltet er «indrefileten».</strong> Det viser forskjellen der aksjens røde kurve ligger over indeksens blå kurve ved positiv avkastning. Men større svingninger gir også større rom for tap. Prøv å øke volatiliteten til 30 %. Da er trendavkastningen i aksjen fortsatt dobbelt så høy som i indeksen, men det er også risikoen. SQ blir dermed 1,00.</p>
+<p><strong>Det grønne feltet er «indrefileten».</strong> Det viser forskjellen der aksjens røde kurve ligger over indeksens blå kurve ved positiv avkastning. Dra skyveknappen mot høyre. Når trendavkastningen øker fra 24 % til 32 %, flytter den røde kurven seg mot høyre og SQ stiger fra 1,50 til 2,00. Aksjens volatilitet er hele tiden 20 %, og tallene for OSEBX står fast.</p>
 <details><summary>Hvordan beregnes SQ?</summary>
 <p>Vi deler først årlig trendavkastning på årlig volatilitet for både aksjen og indeksen. Deretter deler vi aksjens resultat på indeksens. Med startverdiene i eksemplet blir det (24 / 20) / (12 / 15) = 1,50.</p>
 <p>SQ over 1 betyr at aksjen har hatt høyere trendavkastning per enhet risiko enn indeksen. Arealet mellom kurvene inngår ikke i beregningen. I modellen beregnes trendavkastningen fra en rett linje tilpasset sluttkursene, mens volatiliteten bygger på daglige kursendringer i prosent. SQ beregnes bare når indeksens trendavkastning delt på volatilitet er større enn 0,01 og datagrunnlaget er tilstrekkelig.</p>
@@ -73,19 +73,19 @@
 <details><summary>Hva kan sperre et nytt kjøp?</summary><p>Et ferskt salgskryss i MACD, negativ eller manglende SQ, ukjent trend eller kanal, manglende bekreftelse på brudd ut av en fallende trend eller en justert inngangsscore under 45. Inngangsscoren er en egen kontroll som kommer i tillegg til grunnscoren.</p></details>
 </section></main><footer><p>Eksemplet forklarer hvordan Gogstad Alphamodell virker. Det er ingen investeringsanbefaling.</p></footer>
 <script>const plot=document.querySelector('.plot');plot.scrollLeft=plot.scrollWidth*.575-plot.clientWidth/2;</script><script>(()=>{
- const el=id=>document.getElementById('sq-'+id), chart=el('plot'),risk=el('risk');
+ const el=id=>document.getElementById('sq-'+id), chart=el('plot'),trendReturn=el('return');
  const fmt=new Intl.NumberFormat('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});
  function draw(){
-  const v=Number(risk.value), speed=24/v, ratio=speed/0.8;
+  const v=Number(trendReturn.value), speed=v/20, ratio=speed/(12/15);
   el('score').textContent='SQ '+fmt.format(ratio);
-  el('vol').textContent=v+' %';
+  el('annual').textContent=v+' %';
   el('speed').textContent=fmt.format(speed);
-  risk.setAttribute('aria-valuetext',v+' prosent');
-  el('reading').textContent=v===30?'Fjordvik og indeksen har lik trendavkastning per enhet risiko.':'Fjordvik har '+Math.round(Math.abs(100*(ratio-1)))+' % '+(v<30?'høyere':'lavere')+' trendavkastning per enhet risiko enn indeksen.';
+  trendReturn.setAttribute('aria-valuetext',v+' prosent');
+  el('reading').textContent=v===16?'Fjordvik og indeksen har lik trendavkastning per enhet risiko.':'Fjordvik har '+((v-16)*6.25).toLocaleString('nb-NO')+' % høyere trendavkastning per enhet risiko enn indeksen.';
   const w=Math.max(260,Math.round(chart.getBoundingClientRect().width)), h=Math.round(Math.min(244,Math.max(163,w*.33))), pad=w<460?24:32;
   const x=t=>pad+(t+60)/160*(w-2*pad);
   const y=(t,m,s)=>h-(h-40)*15/s*Math.exp(-.5*((t-m)/s)**2);
-  const a=t=>y(t,24,v), b=t=>y(t,12,15);
+  const a=t=>y(t,v,20), b=t=>y(t,12,15);
   const line=(fn,l,r)=>Array.from({length:Math.round((r-l)*2)+1},(_,i)=>x(l+i/2).toFixed(2)+','+fn(l+i/2).toFixed(2));
   const points=line(a,-60,100),base=line(b,-60,100);
   const fill=line(a,0,100).map((pt,i)=>a(i/2)<b(i/2)?pt:base[120+i]).concat(base.slice(120).reverse());
@@ -100,8 +100,8 @@
   <g fill="#086852"><text font-weight="bold" text-anchor="end" x="${tx}" y="${ty}">Indrefileten</text><path d="M${tx-30} ${ty+8}L${tx-30} ${ty+20}L${dx} ${dy}" stroke="#086852" stroke-width="1.4" fill="none"/><circle cx="${dx}" cy="${dy}" r="3.2"/></g>
   <text x="${w/2}" y="${h+45}" text-anchor="middle">Årlig avkastning</text>`;
  }
- risk.addEventListener('input',draw);
- el('reset').addEventListener('click',()=>{risk.value=20;draw()});
+ trendReturn.addEventListener('input',draw);
+ el('reset').addEventListener('click',()=>{trendReturn.value=24;draw()});
  draw();
  new ResizeObserver(draw).observe(chart);
 })();</script></body></html>
