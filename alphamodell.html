@@ -145,6 +145,30 @@
 <li><strong>Fyll ledige plasser.</strong> For nye aksjer øker trekket fra 0 til 10 poeng når kursen går fra 80 til 100 % opp i kanalen. Er det for få kjøpbare kandidater, prioriteres de øvrige eksisterende aksjene etter grunnscore.</li></ol>
 <p>Gogstad Alphamodell danner grunnlaget for aksjeutvelgelsen. Forslaget bygger på sluttkursene nest siste børsdag. Etter godkjenning vektes hver aksje med 20 % ved sluttkurs siste børsdag. Hele verdien reinvesteres.</p>
 <details><summary>Hva viser trendkanalen og MACD?</summary><p>Nedre linje er 0 %, midtlinjen 50 % og øvre linje 100 %. Kursen kan også bevege seg utenfor kanalen. I eksemplet er kanalen konstruert for å vise hvordan modellen virker.</p><p>Den blå MACD-linjen viser forskjellen mellom to eksponentielle glidende gjennomsnitt over 12 og 26 børsdager. Den oransje signallinjen er et tilsvarende gjennomsnitt av MACD over 9 dager. Søylene viser avstanden mellom linjene.</p></details>
+<details><summary>Hvordan beregnes trendkanalen?</summary>
+<p>Trendkanalen i signalanalysen bygger på lineær regresjon av aksjens sluttkurser fra valgt trendstart til siste tilgjengelige børsdag. Regresjonslinjen er den rette linjen som minimerer summen av de kvadrerte avstandene mellom sluttkursene og linjen.</p>
+<p><strong>Midtlinjen:</strong> M<sub>i</sub> = a + b × i</p>
+<p><strong>Stigningstallet:</strong> b = Σ(i − ī)(P<sub>i</sub> − P̄) / Σ(i − ī)²</p>
+<p><strong>Konstantleddet:</strong> a = P̄ − b × ī</p>
+<p>Her er P<sub>i</sub> sluttkursen på børsdag i, P̄ gjennomsnittlig sluttkurs fra trendstart og ī gjennomsnittet av børsdagenes nummer (0 til n − 1). Positivt stigningstall betyr stigende trend, negativt stigningstall fallende trend.</p>
+<p>Kanalens bredde bestemmes av spredningen i kursavvikene rundt regresjonslinjen:</p>
+<p><strong>Residualspredning:</strong> σ<sub>e</sub> = √(Σ(P<sub>i</sub> − M<sub>i</sub>)² / n)</p>
+<p><strong>Øvre kanal:</strong> U<sub>i</sub> = M<sub>i</sub> + k × σ<sub>e</sub></p>
+<p><strong>Nedre kanal:</strong> L<sub>i</sub> = M<sub>i</sub> − k × σ<sub>e</sub></p>
+<p>n er antall sluttkurser i trendperioden. Kanalparameteren k er som standard 1,5. Kanalens totale bredde er dermed 3 × σ<sub>e</sub>.</p>
+<p><strong>Kanalposisjon (%) = 100 × (P<sub>i</sub> − L<sub>i</sub>) / (U<sub>i</sub> − L<sub>i</sub>)</strong></p>
+<p>En posisjon på 0 % tilsvarer nedre kanal, 50 % midtlinjen og 100 % øvre kanal. Kursen kan også ligge utenfor kanalen. Bredere kanal betyr større historiske avvik rundt trendlinjen, ikke nødvendigvis svakere trend. Kanalposisjonen inngår i modellens vurdering av nye aksjer. TQ og stoppnivåer i den separate logaritmiske trendmodellen bygger på en annen trendberegning, som forklart under TQ.</p></details>
+<details><summary>Hvordan finner modellen optimal trendstart?</summary>
+<p>En trend kan starte på et annet tidspunkt enn en fast kalenderperiode. Modellen tester derfor systematisk mulige trendstarter i opptil de siste to børsårene (504 børsdager), frem til siste tilgjengelige sluttkurs. Hver kandidat må omfatte minst 60 sluttkurser. For hver kandidat beregnes en ny trendkanal og en samlet kvalitetsscore.</p>
+<p><strong>Trendscore = 0,25 × S<sub>R²</sub> + 0,15 × S<sub>res</sub> + 0,15 × S<sub>bredde</sub> + 0,30 × S<sub>berøring</sub> + 0,15 × S<sub>lengde</sub></strong></p>
+<ul>
+<li><strong>Forklaringsgrad (25 %):</strong> R² = 1 − Σ(P<sub>i</sub> − M<sub>i</sub>)² / Σ(P<sub>i</sub> − P̄)². Delpoeng: min(1, 1,2 × R²). Ved konstant kurs settes R² til 0. Høy forklaringsgrad betyr at trendlinjen forklarer en stor del av kursvariasjonen.</li>
+<li><strong>Residualkvalitet (15 %):</strong> q = σ<sub>e</sub> / P̄. Delpoenget er 0,5 ved q under 2 %, 0,2 ved q over 15 %, ellers maks(0, 1 − 5 × |q − 0,05|). Modellen foretrekker moderate avvik rundt trendlinjen.</li>
+<li><strong>Kanalbredde (15 %):</strong> w = 2kσ<sub>e</sub> / P̄. Delpoenget er 0,3 ved w under 3 %, 0,2 ved w over 25 %, ellers maks(0, 1 − 4 × |w − 0,10|).</li>
+<li><strong>Berøringer og svingninger (30 %):</strong> Delpoeng = min(1, 5 × B/n + 2,5 × K/n). B er antall sluttkurser innenfor 15 % av halv kanalbredde fra en av ytterlinjene. K er antall skifter mellom øvre og nedre halvdel av kanalen. Modellen foretrekker en trendkanal som kursen faktisk beveger seg innenfor og tester over tid.</li>
+<li><strong>Trendlengde (15 %):</strong> Delpoeng = 0,3 + 0,7 × min(1, (n − 60) / (252 − 60)). Lengre trender får gradvis høyere score frem til 252 observasjoner. Lengre perioder kan også velges, men får ikke ytterligere lengdebonus.</li>
+</ul>
+<p>Den trendstarten som oppnår høyest samlet score, velges. Ved helt lik score beholdes den tidligste kandidaten. Modellen finner dermed den best egnede trendkanalen ut fra kursene som er kjent på analysedatoen, ikke ut fra hva som skjer senere. Høy trendscore er et mål på trendens struktur, ikke et løfte om fremtidig avkastning. Trendstarten kan endres når nye sluttkurser blir tilgjengelige.</p></details>
 <details><summary>Hvordan beregnes MACD?</summary><p>MACD (Moving Average Convergence Divergence) måler forskjellen mellom et kort og et langt eksponentielt glidende gjennomsnitt (EMA). Beregningen tar utgangspunkt i aksjens sluttkurser.</p>
 <p><strong>MACD-linjen:</strong> MACD<sub>t</sub> = EMA<sub>12,t</sub> − EMA<sub>26,t</sub></p>
 <p><strong>Signallinjen:</strong> Signal<sub>t</sub> = EMA<sub>9</sub>(MACD)<sub>t</sub></p>
