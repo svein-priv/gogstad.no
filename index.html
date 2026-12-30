@@ -223,25 +223,26 @@ const usable=p=>p?.historyMode==='qualitative-2026'&&Array.isArray(p.months)&&p.
    Date.parse(r[0])<=Date.now()&&(!i||r[0]>rows[i-1][0])&&r.slice(1).every(v=>Number.isFinite(v)&&v>0)));
 // Preserve published 2026 rows, extend the last month, then append approved months.
 function mergeApproved(p){
- const history=embedded.slice();let last=history.at(-1),updated=false;
+ const history=embedded.slice();let last=history.at(-1),matched=false;
  const valid=m=>m.rows.every(r=>r.slice(1).every(v=>Number.isFinite(v)&&v>0));
  const dec=p.historyMode==='qualitative-2026'?p.months.find(m=>m.month===last.month&&m.kind==='simulation'):null;
  if(dec&&dec.tickers.join('|')===last.tickers.join('|')&&dec.rows[0][0]===last.rows[0][0]&&valid(dec)){
   const cutoff=last.rows.at(-1),base=dec.rows.find(r=>r[0]===cutoff[0]);
   if(base){
+   matched=true;
    const extra=dec.rows.filter(r=>r[0]>cutoff[0]).map(r=>[r[0],...r.slice(1).map((v,k)=>cutoff[k+1]*v/base[k+1])]);
-   if(extra.length){last={...last,rows:[...last.rows,...extra]};history[history.length-1]=last;updated=true;}
+   if(extra.length){last={...last,rows:[...last.rows,...extra]};history[history.length-1]=last;}
   }
  }
  for(const m of p.months.filter(m=>m.month>last.month).sort((a,b)=>a.month.localeCompare(b.month))){
   if(m.kind!=='approved'||p.historyMode!=='qualitative-2026')break;
   const expected=new Date(last.month+'-01T12:00:00Z');expected.setUTCMonth(expected.getUTCMonth()+1);
-  if(m.month!==expected.toISOString().slice(0,7)||m.rows[0][0]!==last.rows.at(-1)[0]||!valid(m))return {history,updated,gap:true};
+  if(m.month!==expected.toISOString().slice(0,7)||m.rows[0][0]!==last.rows.at(-1)[0]||!valid(m))return {history,matched,gap:true};
   const base=m.rows[0],anchor=last.rows.at(-1)[1];
   const normalized={...m,rows:m.rows.map(r=>[r[0],anchor*r[1]/base[1],...r.slice(2).map((v,k)=>100*v/base[k+2])])};
-  history.push(normalized);last=normalized;updated=true;
+  history.push(normalized);last=normalized;
  }
- return {history,updated,gap:false};
+ return {history,matched,gap:false};
 }
 let portfolioBusy=false, portfolioChecked=0, portfolioRevision='';
 // Rebuild both saved and newly fetched results against the same frozen history.
@@ -250,7 +251,7 @@ function applyPortfolio(p){
  if(!usable(p))throw Error();
  const result=mergeApproved(p);
  const lastDate=result.history.at(-1).rows.at(-1)[0];
- if(!result.updated||(!result.gap&&p.asOf!==lastDate))throw Error();
+ if(!result.matched||(!result.gap&&p.asOf!==lastDate))throw Error();
  if(data&&lastDate<data.at(-1).rows.at(-1)[0])throw Error();
  const revision=JSON.stringify(p.months);
  if(revision!==portfolioRevision){
