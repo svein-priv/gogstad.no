@@ -153,7 +153,35 @@
 <p><strong>EMA<sub>n,t</sub> = α × P<sub>t</sub> + (1 − α) × EMA<sub>n,t−1</sub></strong>, der α = 2 / (n + 1).</p>
 <p>P<sub>t</sub> er dagens sluttkurs. For signallinjen brukes dagens MACD-verdi i stedet for sluttkursen. Nyere observasjoner får dermed større vekt enn eldre.</p>
 <p>Når MACD krysser signallinjen nedenfra, er det et kjøpssignal i indikatoren. Kryss ovenfra er et salgssignal. Når MACD er over null, ligger 12-dagers gjennomsnittet over 26-dagers gjennomsnittet. Gogstad Alphamodell vurderer disse signalene sammen med trendkanalen og øvrige indikatorer.</p></details>
-<details><summary>Hva betyr RSI, SQ og TQ?</summary><p>RSI måler styrken i de siste kursbevegelsene. Høy RSI gir et varsel og inngår i grunnscoren. SQ (Speed Quality) sammenligner risikojustert trendavkastning med OSEBX i samme periode. TQ (Timing Quality) viser hvor langt kursen ligger fra den beregnede trenden, målt mot vanlige kursavvik.</p></details>
+<details><summary>Hvordan beregnes RSI?</summary>
+<p>RSI (Relative Strength Index) måler styrken i de siste kursbevegelsene på en skala fra 0 til 100. Gogstad Alphamodell bruker 14 børsdager og Wilder-metoden for å glatte kursendringene.</p>
+<p><strong>Daglig oppgang:</strong> G<sub>t</sub> = maks(P<sub>t</sub> − P<sub>t−1</sub>, 0)</p>
+<p><strong>Daglig nedgang:</strong> L<sub>t</sub> = maks(P<sub>t−1</sub> − P<sub>t</sub>, 0)</p>
+<p>Første gjennomsnittlige oppgang (AG) og nedgang (AL) er de aritmetiske gjennomsnittene av de første 14 kursendringene. Deretter oppdateres de slik:</p>
+<p>AG<sub>t</sub> = (13 × AG<sub>t−1</sub> + G<sub>t</sub>) / 14</p>
+<p>AL<sub>t</sub> = (13 × AL<sub>t−1</sub> + L<sub>t</sub>) / 14</p>
+<p><strong>RS = AG / AL</strong></p>
+<p><strong>RSI = 100 − 100 / (1 + RS)</strong></p>
+<p>P<sub>t</sub> er dagens sluttkurs. Dersom gjennomsnittlig nedgang er null, settes RSI til 100. En RSI over 70 indikerer sterk oppgang og kan være et varsel om at aksjen er strukket. En RSI under 30 indikerer svak kursutvikling. RSI-nivået og retningen inngår i modellens vurdering, men RSI alene avgjør ikke om en aksje er kjøpbar.</p></details>
+<details><summary>Hvordan beregnes SQ og SQ30?</summary>
+<p>SQ (Speed Quality) sammenligner aksjens risikojusterte trendhastighet med hovedindeksen på Oslo Børs (OSEBX). Aksjen og indeksen må ha sluttkurser på nøyaktig de samme børsdagene.</p>
+<p>For hver kursserie beregnes en rett trendlinje ved minste kvadraters metode, P̂<sub>i</sub> = a + b × i, der i er børsdagens nummer. Trendavkastningen beregnes ut fra trendlinjens første og siste verdi, ikke den faktiske kursendringen mellom de to dagene.</p>
+<p><strong>Annualisert trendavkastning:</strong> R = (P̂<sub>siste</sub> / P̂<sub>første</sub>)<sup>252/n</sup> − 1</p>
+<p>Her er n antall kursobservasjoner. Modellen bruker 252 børsdager per år. Risikoen måles ved standardavviket til de daglige prosentvise kursendringene, annualisert til samme tidsenhet:</p>
+<p>r<sub>i</sub> = P<sub>i</sub> / P<sub>i−1</sub> − 1</p>
+<p><strong>Annualisert volatilitet:</strong> σ = √252 × s(r)</p>
+<p>Her er s(r) standardavviket til de daglige avkastningene, beregnet som √(Σ(r<sub>i</sub> − r̄)² / (m − 1)), der m = n − 1 er antall daglige kursendringer.</p>
+<p><strong>Risikojustert trendhastighet:</strong> S = R / σ</p>
+<p><strong>SQ = S<sub>aksje</sub> / S<sub>OSEBX</sub> = (R<sub>aksje</sub> / σ<sub>aksje</sub>) / (R<sub>OSEBX</sub> / σ<sub>OSEBX</sub>)</strong></p>
+<p>SQ = 1 betyr at aksjen og indeksen har lik risikojustert trendhastighet. SQ over 1 betyr at aksjen har høyere risikojustert trendhastighet, mens SQ under 1 betyr at den har lavere. Negativ SQ innebærer negativ trendavkastning når indeksens risikojusterte trendhastighet er positiv.</p>
+<p><strong>SQ30</strong> beregnes etter nøyaktig samme formel, men med de siste 30 sluttkursene i stedet for perioden fra valgt trendstart. SQ beregnes ikke dersom kursseriene er ufullstendige, volatiliteten er tilnærmet null, eller indeksens risikojusterte trendhastighet er 0,01 eller lavere.</p></details>
+<details><summary>Hvordan beregnes TQ?</summary>
+<p>TQ (Timing Quality) viser hvor langt dagens kurs ligger fra aksjens bekreftede trend, målt i standardiserte kursavvik. I motsetning til en vanlig prosentvis avstand tar TQ hensyn til hvor mye kursen normalt varierer rundt trenden.</p>
+<p>Modellen tilpasser en lineær regresjon til den naturlige logaritmen av de totalavkastningsjusterte sluttkursene:</p>
+<p><strong>Logaritmisk trend:</strong> ŷ<sub>i</sub> = a + b × i, der y<sub>i</sub> = ln(P<sub>i</sub>).</p>
+<p><strong>Trendens residualspredning:</strong> σ<sub>e</sub> = √(Σ(y<sub>i</sub> − ŷ<sub>i</sub>)² / n)</p>
+<p><strong>TQ<sub>t</sub> = (ln(P<sub>t</sub>) − ŷ<sub>t</sub>) / σ<sub>e</sub></strong></p>
+<p>Her er n antall observasjoner i den bekreftede trenden, og ŷ<sub>t</sub> trendlinjens beregnede logaritmiske kurs på dagens dato. TQ er 0 på trendlinjen, +1 ett typisk kursavvik over trenden og −1 ett typisk kursavvik under trenden. En høy positiv verdi kan indikere at kursen er strukket. Lav eller negativ TQ betyr ikke i seg selv at aksjen er attraktiv. Ved manglende gyldig trend eller tilnærmet null residualspredning beregnes ikke TQ.</p></details>
 <details><summary>Hva kan sperre et nytt kjøp?</summary><p>Et ferskt salgskryss i MACD, negativ eller manglende SQ, ukjent trend eller kanal, manglende bekreftelse på brudd ut av en fallende trend eller en justert inngangsscore under 45. Inngangsscoren er en egen kontroll som kommer i tillegg til grunnscoren.</p></details>
 </section></main><footer><p>Eksemplet forklarer hvordan Gogstad Alphamodell virker. Det er ingen investeringsanbefaling.</p></footer>
 <script>const plot=document.querySelector('.plot');plot.scrollLeft=plot.scrollWidth*.575-plot.clientWidth/2;</script><script>(()=>{
