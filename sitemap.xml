@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.gogstad.no/</loc></url>
+  <url><loc>https://www.gogstad.no/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://www.gogstad.no/svein-gogstad.html</loc></url>
   <url><loc>https://www.gogstad.no/alphamodell.html</loc></url>
-  <url><loc>https://www.gogstad.no/markedskommentarer.html</loc></url>
-  <url><loc>https://www.gogstad.no/oslo-bors-desember-2026.html</loc></url>
+  <url><loc>https://www.gogstad.no/markedskommentarer.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://www.gogstad.no/oslo-bors-desember-2026.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://www.gogstad.no/oslo-bors-januar-2026.html</loc></url>
   <url><loc>https://www.gogstad.no/oslo-bors-februar-2026.html</loc></url>
   <url><loc>https://www.gogstad.no/oslo-bors-mars-2026.html</loc></url>
@@ -15,5 +15,5 @@
   <url><loc>https://www.gogstad.no/oslo-bors-august-2026.html</loc></url>
   <url><loc>https://www.gogstad.no/oslo-bors-september-2026.html</loc></url>
   <url><loc>https://www.gogstad.no/oslo-bors-oktober-2026.html</loc></url>
-  <url><loc>https://www.gogstad.no/oslo-bors-november-2026.html</loc></url>
+  <url><loc>https://www.gogstad.no/oslo-bors-november-2026.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
